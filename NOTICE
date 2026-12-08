@@ -1,0 +1,17 @@
+NOTICE
+
+This product contains derivative weights and configuration files derived from:
+  Qwen/Qwen4-35B-A3B (revision 849378c8db0d4537b7c6731738147378729d8920)
+  Developed by Alibaba Cloud / Qwen Team
+  Licensed under the Apache License, Version 2.0 (https://huggingface.co/Qwen/Qwen4-35B-A3B)
+
+Modifications Copyright 2026 SkillBridge Inc. (スキルブリッジ株式会社, https://skillbridge.co.jp/)
+Licensed under the Apache License, Version 2.0.
+
+Summary of Modifications to Qwen/Qwen4-35B-A3B:
+- Modified tensors (shards model-00031-of-00033.safetensors, model-00032-of-00033.safetensors, model-00033-of-00033.safetensors):
+  - lm_head.weight (Rank-128 LoRA delta + 9-class linear context gate folded directly into lm_head.weight)
+  - model.language_model.layers.{35,39}.self_attn.{q_proj,k_proj,v_proj,o_proj}.weight
+  - model.language_model.layers.{34,36,37,38}.linear_attn.{in_proj_z,out_proj}.weight
+- Unmodified tensors (shards model-00001-of-00033.safetensors through model-00030-of-00033.safetensors, embeddings, visual tower, all MoE expert weights across all 40 layers, and all hyper_connection_mixer parameters):
+  - Retained verbatim from Qwen/Qwen4-35B-A3B (revision 849378c8db0d4537b7c6731738147378729d8920).

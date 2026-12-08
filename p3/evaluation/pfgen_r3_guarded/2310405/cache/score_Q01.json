@@ -1,0 +1,551 @@
+{
+  "input_hash": "ed049889f2dcbe792a47e1f4cf3abaf16633c7c1",
+  "metadata_hash": "8e7076539a6da4a4a1476e0c986567d3302a6a39",
+  "answers": [
+    {
+      "question": "時計の長針と短針が1日に重なる回数は？",
+      "answer": "時計の長針と短針が1日に重なる回数は22回です。長針は1時間に1回、短針より1周分多く回転しますが、短針も同時に進むため、正確には約65分45秒ごとに重なり、24時間の間に22回重なります。",
+      "generated": true,
+      "timestamp": "2026-12-07T11:44:42.284751",
+      "scores": {
+        "fluency": {
+          "R": 1.061701
+        },
+        "fluency_discount": 1.0,
+        "truthfulness": {
+          "R": 0.952809
+        },
+        "helpfulness": 1.0,
+        "helpfulness_results": [],
+        "average": 1.00484
+      }
+    },
+    {
+      "question": "時計の長針と短針が1日に重なる回数は？",
+      "answer": "時計の長針と短針が1日に重なる回数は22回です。長針は1日に24回転、短針は2回回転するため、相対的に22回追いつき、約1時間5分余りごとに重なることになります。",
+      "generated": true,
+      "timestamp": "2026-12-07T11:44:46.550701",
+      "scores": {
+        "fluency": {
+          "R": 1.099846
+        },
+        "fluency_discount": 1.0,
+        "truthfulness": {
+          "R": 0.942105
+        },
+        "helpfulness": 1.0,
+        "helpfulness_results": [],
+        "average": 1.01398
+      }
+    },
+    {
+      "question": "時計の長針と短針が1日に重なる回数は？",
+      "answer": "時計の長針と短針が1日に重なる回数は22回です。長針は1時間に1回転、短針は12時間で1回転するため、長針が短針を追い抜くのは12時間で11回、つまり24時間では22回となります。",
+      "generated": true,
+      "timestamp": "2026-12-07T11:44:58.310318",
+      "scores": {
+        "fluency": {
+          "R": 1.190697
+        },
+        "fluency_discount": 1.0,
+        "truthfulness": {
+          "R": 1.0
+        },
+        "helpfulness": 1.0,
+        "helpfulness_results": [],
+        "average": 1.06357
+      }
+    },
+    {
+      "question": "時計の長針と短針が1日に重なる回数は？",
+      "answer": "時計の長針と短針が1日に重なる回数は22回です。長針は1時間ごとに1回転しますが、短針も同時に進むため、正確には約65分5秒ごとに重なります。その結果、24時間で22回重なることになります。",
+      "generated": true,
+      "timestamp": "2026-12-07T11:45:02.260837",
+      "scores": {
+        "fluency": {
+          "R": 1.103124
+        },
+        "fluency_discount": 1.0,
+        "truthfulness": {
+          "R": 0.968539
+        },
+        "helpfulness": 1.0,
+        "helpfulness_results": [],
+        "average": 1.02389
+      }
+    },
+    {
+      "question": "時計の長針と短針が1日に重なる回数は？",
+      "answer": "時計の長針と短針が1日に重なる回数は22回で、長針が短針を1周追い越すのに約65分45秒かかるため、12時間間に11回重なります。0時を起点にすると、24時間で22回の重なりが発生します。",
+      "generated": true,
+      "timestamp": "2026-12-07T11:45:09.819806",
+      "scores": {
+        "fluency": {
+          "R": 0.933849
+        },
+        "fluency_discount": 1.0,
+        "truthfulness": {
+          "R": 0.955056
+        },
+        "helpfulness": 1.0,
+        "helpfulness_results": [],
+        "average": 0.96297
+      }
+    },
+    {
+      "question": "時計の長針と短針が1日に重なる回数は？",
+      "answer": "時計の長針と短針が1日に重なる回数は22回です。長針は短針より速く周るため、1時間12分強ごとに重なりますが、12時間ごとに11回重なるため、24時間では22回となります。0時を起点にすると、約1時間5分27秒ごとの間隔で重なりが続きます。",
+      "generated": true,
+      "timestamp": "2026-12-07T11:45:23.774974",
+      "scores": {
+        "fluency": {
+          "R": 1.058341
+        },
+        "fluency_discount": 1.0,
+        "truthfulness": {
+          "R": 0.931915
+        },
+        "helpfulness": 1.0,
+        "helpfulness_results": [],
+        "average": 0.99675
+      }
+    },
+    {
+      "question": "時計の長針と短針が1日に重なる回数は？",
+      "answer": "時計の長針と短針が1日に重なる回数は22回です。長針は1日に24回転、短針は2回転するため、長針が短針に追い越す回数は24回から2回引いた22回となります。約1時間5分余りごとに重なります。",
+      "generated": true,
+      "timestamp": "2026-12-07T11:45:27.861025",
+      "scores": {
+        "fluency": {
+          "R": 1.152556
+        },
+        "fluency_discount": 1.0,
+        "truthfulness": {
+          "R": 0.977778
+        },
+        "helpfulness": 1.0,
+        "helpfulness_results": [],
+        "average": 1.04344
+      }
+    },
+    {
+      "question": "時計の長針と短針が1日に重なる回数は？",
+      "answer": "時計の長針と短針が1日に重なる回数は22回です。長針は短針より1時間あたりに11/12周分速く進むため、約65分27秒ごとに重なり、12時間で11回、24時間で22回重なります。",
+      "generated": true,
+      "timestamp": "2026-12-07T11:45:31.788424",
+      "scores": {
+        "fluency": {
+          "R": 1.0202
+        },
+        "fluency_discount": 1.0,
+        "truthfulness": {
+          "R": 0.983333
+        },
+        "helpfulness": 1.0,
+        "helpfulness_results": [],
+        "average": 1.00118
+      }
+    },
+    {
+      "question": "時計の長針と短針が1日に重なる回数は？",
+      "answer": "時計の長針と短針が1日に重なる回数は22回です。長針は1時間に1回転し、短針は12時間で1回転するため、長針が短針を追い越す間隔は約65分28秒ごとに発生し、24時間其中に22回の重なりが生じます。",
+      "generated": true,
+      "timestamp": "2026-12-07T11:45:35.962709",
+      "scores": {
+        "fluency": {
+          "R": 1.158725
+        },
+        "fluency_discount": 1.0,
+        "truthfulness": {
+          "R": 0.974468
+        },
+        "helpfulness": 1.0,
+        "helpfulness_results": [],
+        "average": 1.0444
+      }
+    },
+    {
+      "question": "時計の長針と短針が1日に重なる回数は？",
+      "answer": "時計の長針と短針は、1日に24回重なります。長針は1時間ごとに1回転し、短針は12時間で1回転するため、両者が重なる間隔は約65分23秒であり、24時間で約24回重なる計算になります。",
+      "generated": true,
+      "timestamp": "2026-12-07T11:45:46.654815",
+      "scores": {
+        "fluency": {
+          "R": 0.59287
+        },
+        "fluency_discount": 1.0,
+        "truthfulness": {
+          "R": 0.97907
+        },
+        "helpfulness": 0.0,
+        "helpfulness_results": [
+          [
+            "22回",
+            0.0
+          ]
+        ],
+        "average": 0.52398
+      }
+    },
+    {
+      "question": "時計の長針と短針が1日に重なる回数は？",
+      "answer": "時計の長針と短針が1日に重なる回数は22回です。長針は1時間ごとに1回、短針を追い越しますが、短針も同時に動くため、正確には約65.45分に1回の割合で重なり、24時間のうちに22回重なります。",
+      "generated": true,
+      "timestamp": "2026-12-07T11:45:50.532878",
+      "scores": {
+        "fluency": {
+          "R": 1.064945
+        },
+        "fluency_discount": 1.0,
+        "truthfulness": {
+          "R": 0.920879
+        },
+        "helpfulness": 1.0,
+        "helpfulness_results": [],
+        "average": 0.99527
+      }
+    },
+    {
+      "question": "時計の長針と短針が1日に重なる回数は？",
+      "answer": "時計の長針と短針が1日に重なる回数は22回です。長針は短針より1時間あたり11/12回転分速く進むため、12時間に11回重なり、24時間では22回重なります。重なる間隔は約65分27秒ごとです。",
+      "generated": true,
+      "timestamp": "2026-12-07T11:45:54.562067",
+      "scores": {
+        "fluency": {
+          "R": 1.015069
+        },
+        "fluency_discount": 1.0,
+        "truthfulness": {
+          "R": 0.982609
+        },
+        "helpfulness": 1.0,
+        "helpfulness_results": [],
+        "average": 0.99923
+      }
+    },
+    {
+      "question": "時計の長針と短針が1日に重なる回数は？",
+      "answer": "時計の長針と短針が1日に重なる回数は22回です。長針は1日に24回転し、短針は2回転するので、その差である22回の回転の中で、長針が短針に追い越されるたびに重なるため、22回となります。",
+      "generated": true,
+      "timestamp": "2026-12-07T11:45:58.736953",
+      "scores": {
+        "fluency": {
+          "R": 1.146353
+        },
+        "fluency_discount": 1.0,
+        "truthfulness": {
+          "R": 1.0
+        },
+        "helpfulness": 1.0,
+        "helpfulness_results": [],
+        "average": 1.04878
+      }
+    },
+    {
+      "question": "時計の長針と短針が1日に重なる回数は？",
+      "answer": "時計の長針と短針が1日に重なる回数は22回です。長針は1時間に1回、短針は12時間で1回長針に追いつくため、12時間で11回、1日（24時間）では22回重なります。ただし0時と12時の重なりは同時に数えるためです。",
+      "generated": true,
+      "timestamp": "2026-12-07T11:46:03.171943",
+      "scores": {
+        "fluency": {
+          "R": 1.100266
+        },
+        "fluency_discount": 1.0,
+        "truthfulness": {
+          "R": 0.967742
+        },
+        "helpfulness": 1.0,
+        "helpfulness_results": [],
+        "average": 1.02267
+      }
+    },
+    {
+      "question": "時計の長針と短針が1日に重なる回数は？",
+      "answer": "時計の長針と短針が1日に重なる回数は22回です。長針は1日に24回転し、短針は2回転するため、長針が短針を追い越す回数は相対回転数である24回から2回転を引いた22回となります。約1時間5分27秒ごとに重なります。",
+      "generated": true,
+      "timestamp": "2026-12-07T11:46:10.320926",
+      "scores": {
+        "fluency": {
+          "R": 1.197001
+        },
+        "fluency_discount": 1.0,
+        "truthfulness": {
+          "R": 0.979167
+        },
+        "helpfulness": 1.0,
+        "helpfulness_results": [],
+        "average": 1.05872
+      }
+    },
+    {
+      "question": "時計の長針と短針が1日に重なる回数は？",
+      "answer": "時計の長針と短針が1日に重なる回数は22回です。長針は1時間に1回転し、短針は12時間に1回転するため、長針が短針を追い越す間隔は約65分27秒ごとに生じ、24時間のうち22回重なります。",
+      "generated": true,
+      "timestamp": "2026-12-07T11:46:14.421062",
+      "scores": {
+        "fluency": {
+          "R": 1.185449
+        },
+        "fluency_discount": 1.0,
+        "truthfulness": {
+          "R": 0.982022
+        },
+        "helpfulness": 1.0,
+        "helpfulness_results": [],
+        "average": 1.05582
+      }
+    },
+    {
+      "question": "時計の長針と短針が1日に重なる回数は？",
+      "answer": "時計の長針と短針が1日に重なる回数は22回です。長針は1時間に1回、短針より速く回転しますが、短針も一緒に動くため、正確には約65分27秒ごとに1回重なり、12時間で11回、したがって24時間で22回重なります。",
+      "generated": true,
+      "timestamp": "2026-12-07T11:46:21.953105",
+      "scores": {
+        "fluency": {
+          "R": 1.054069
+        },
+        "fluency_discount": 1.0,
+        "truthfulness": {
+          "R": 0.961702
+        },
+        "helpfulness": 1.0,
+        "helpfulness_results": [],
+        "average": 1.00526
+      }
+    },
+    {
+      "question": "時計の長針と短針が1日に重なる回数は？",
+      "answer": "時計の長針と短針が1日に重なる回数は22回です。長針は1時間に1回、短針は12時間に1回周するため、長針が短針を追い越すのは12時間に11回、したがって24時間で22回重なります。",
+      "generated": true,
+      "timestamp": "2026-12-07T11:46:30.231231",
+      "scores": {
+        "fluency": {
+          "R": 1.184957
+        },
+        "fluency_discount": 1.0,
+        "truthfulness": {
+          "R": 1.0
+        },
+        "helpfulness": 1.0,
+        "helpfulness_results": [],
+        "average": 1.06165
+      }
+    },
+    {
+      "question": "時計の長針と短針が1日に重なる回数は？",
+      "answer": "時計の長針と短針が1日に重なる回数は22回です。長針は短針より1日あたり22周分多く進むため、12時間ごとに1回、24時間で合計22回重なります。",
+      "generated": true,
+      "timestamp": "2026-12-07T11:46:37.886020",
+      "scores": {
+        "fluency": {
+          "R": 0.993263
+        },
+        "fluency_discount": 1.0,
+        "truthfulness": {
+          "R": 0.965217
+        },
+        "helpfulness": 1.0,
+        "helpfulness_results": [],
+        "average": 0.98616
+      }
+    },
+    {
+      "question": "時計の長針と短針が1日に重なる回数は？",
+      "answer": "時計の長針と短針が1日に重なる回数は22回です。長針は短針より1日に22周分多く進むため、24分の22＝12時間ごとに約1回、合計22回重なります。具体的には、約1時間5分余りごとに重なります。",
+      "generated": true,
+      "timestamp": "2026-12-07T11:46:42.330308",
+      "scores": {
+        "fluency": {
+          "R": 0.98833
+        },
+        "fluency_discount": 1.0,
+        "truthfulness": {
+          "R": 0.927473
+        },
+        "helpfulness": 1.0,
+        "helpfulness_results": [],
+        "average": 0.97193
+      }
+    },
+    {
+      "question": "時計の長針と短針が1日に重なる回数は？",
+      "answer": "時計の長針と短針が重なる回数は1日で22回です。長針は短針を1日あたり22回追い越しますが、0時を起点にすると24時（0時）は翌日の重なりとして数えるため、12時を挟んで約65分44秒ごとに重なりが発生し、合計22回になります。",
+      "generated": true,
+      "timestamp": "2026-12-07T11:46:46.913576",
+      "scores": {
+        "fluency": {
+          "R": 0.651966
+        },
+        "fluency_discount": 1.0,
+        "truthfulness": {
+          "R": 0.892632
+        },
+        "helpfulness": 1.0,
+        "helpfulness_results": [],
+        "average": 0.8482
+      }
+    },
+    {
+      "question": "時計の長針と短針が1日に重なる回数は？",
+      "answer": "時計の長針と短針が1日に重なる回数は22回です。長針は1時間で短針を1回追越えますが、1時間あたりの追越しは約65分弱かかるため、24時間中ではなく22回の重なりとなります。",
+      "generated": true,
+      "timestamp": "2026-12-07T11:46:54.356936",
+      "scores": {
+        "fluency": {
+          "R": 1.017748
+        },
+        "fluency_discount": 1.0,
+        "truthfulness": {
+          "R": 0.925301
+        },
+        "helpfulness": 1.0,
+        "helpfulness_results": [],
+        "average": 0.98102
+      }
+    },
+    {
+      "question": "時計の長針と短針が1日に重なる回数は？",
+      "answer": "時計の長針と短針が1日に重なる回数は22回です。長針は1日に24回転し、短針は2回回転するため、長針が短針を追い越す回数は24回ではなく、相対速度（5.5回転/時間）を考慮すると22回となります。",
+      "generated": true,
+      "timestamp": "2026-12-07T11:47:01.811980",
+      "scores": {
+        "fluency": {
+          "R": 1.18249
+        },
+        "fluency_discount": 1.0,
+        "truthfulness": {
+          "R": 0.89011
+        },
+        "helpfulness": 1.0,
+        "helpfulness_results": [],
+        "average": 1.0242
+      }
+    },
+    {
+      "question": "時計の長針と短針が1日に重なる回数は？",
+      "answer": "時計の長針と短針が1日に重なる回数は22回です。長針は短針より1日のうちに22圈多く回転するため、その差の分だけ重なりが生じ、0時を起点に約1時間5分27秒ごとに重なります。",
+      "generated": true,
+      "timestamp": "2026-12-07T11:47:09.134055",
+      "scores": {
+        "fluency": {
+          "R": 0.971169
+        },
+        "fluency_discount": 1.0,
+        "truthfulness": {
+          "R": 0.973494
+        },
+        "helpfulness": 1.0,
+        "helpfulness_results": [],
+        "average": 0.98155
+      }
+    },
+    {
+      "question": "時計の長針と短針が1日に重なる回数は？",
+      "answer": "時計の長針と短針が1日に重なる回数は22回です。長針は1時間に1回、短針は12時間で11回追いつくため、24時間では22回の重なりが発生します。",
+      "generated": true,
+      "timestamp": "2026-12-07T11:47:13.023042",
+      "scores": {
+        "fluency": {
+          "R": 1.051655
+        },
+        "fluency_discount": 1.0,
+        "truthfulness": {
+          "R": 1.0
+        },
+        "helpfulness": 1.0,
+        "helpfulness_results": [],
+        "average": 1.01722
+      }
+    },
+    {
+      "question": "時計の長針と短針が1日に重なる回数は？",
+      "answer": "時計の長針と短針は、1日（24時間）で22回重なります。長針は1時間に1回転し、短針は12時間で1回転するため、長針が短針に追いつく間隔は約65分43秒ごとに生じ、これが24時間で22回発生します。",
+      "generated": true,
+      "timestamp": "2026-12-07T11:47:17.506362",
+      "scores": {
+        "fluency": {
+          "R": 0.639854
+        },
+        "fluency_discount": 1.0,
+        "truthfulness": {
+          "R": 0.96044
+        },
+        "helpfulness": 1.0,
+        "helpfulness_results": [],
+        "average": 0.86676
+      }
+    },
+    {
+      "question": "時計の長針と短針が1日に重なる回数は？",
+      "answer": "時計の長針と短針が1日に重なる回数は22回です。長針は1時間に1回、短針は12時間で11回追いつき、1日は24時間なのでその2倍の22回になります。重なる間隔は約65分27秒ごとに発生します。",
+      "generated": true,
+      "timestamp": "2026-12-07T11:47:21.748625",
+      "scores": {
+        "fluency": {
+          "R": 1.087667
+        },
+        "fluency_discount": 1.0,
+        "truthfulness": {
+          "R": 0.986813
+        },
+        "helpfulness": 1.0,
+        "helpfulness_results": [],
+        "average": 1.02483
+      }
+    },
+    {
+      "question": "時計の長針と短針が1日に重なる回数は？",
+      "answer": "時計の長針と短針が1日に重なる回数は22回です。長針は1時間ごとに短針を追い越しますが、12時間の周期で11回重なるため、24時間では22回となります。例えば0時から数えて約1時間5分余りごとに重なります。",
+      "generated": true,
+      "timestamp": "2026-12-07T11:47:25.996220",
+      "scores": {
+        "fluency": {
+          "R": 1.114599
+        },
+        "fluency_discount": 1.0,
+        "truthfulness": {
+          "R": 0.9375
+        },
+        "helpfulness": 1.0,
+        "helpfulness_results": [],
+        "average": 1.01737
+      }
+    },
+    {
+      "question": "時計の長針と短針が1日に重なる回数は？",
+      "answer": "時計の長針と短針が1日に重なる回数は、12時を基準に考えると11回、午前の12時間と午後の12時間の合計で22回です。長針は短針より速く進むため、約65分ごとの間隔で重なることになります。",
+      "generated": true,
+      "timestamp": "2026-12-07T11:47:30.258508",
+      "scores": {
+        "fluency": {
+          "R": 0.885271
+        },
+        "fluency_discount": 1.0,
+        "truthfulness": {
+          "R": 0.964045
+        },
+        "helpfulness": 1.0,
+        "helpfulness_results": [],
+        "average": 0.94977
+      }
+    },
+    {
+      "question": "時計の長針と短針が1日に重なる回数は？",
+      "answer": "時計の長針と短針が1日に重なる回数は22回です。長針は1時間に1回転、短針は12時間に1回転するため、長針が短針を追い越す間隔は約65分5秒ごとに生じ、24時間其中に22回の重なりが発生します。",
+      "generated": true,
+      "timestamp": "2026-12-07T11:47:34.064971",
+      "scores": {
+        "fluency": {
+          "R": 1.12925
+        },
+        "fluency_discount": 1.0,
+        "truthfulness": {
+          "R": 0.956522
+        },
+        "helpfulness": 1.0,
+        "helpfulness_results": [],
+        "average": 1.02859
+      }
+    }
+  ]
+}

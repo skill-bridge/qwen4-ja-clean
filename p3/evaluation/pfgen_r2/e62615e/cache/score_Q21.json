@@ -1,0 +1,606 @@
+{
+  "input_hash": "ed96d5054a19d522c079d434b83bd0f8aaf1bfdc",
+  "metadata_hash": "e3320450f2413a1142f64670ef049ab840406f91",
+  "answers": [
+    {
+      "question": "Rubyについて教えて。",
+      "answer": "Rubyは、1995年に松本行弘氏が開発したスクリプト言語で、シンプルで生産性の高い文法が特徴です。オブジェクト指向言語であり、 Ruby on Railsというウェブフレームワークの人気も影響し、世界中のウェブ開発者に広く使われています。",
+      "generated": true,
+      "timestamp": "2026-12-07T08:31:31.473576",
+      "scores": {
+        "fluency": {
+          "P": 0.22473,
+          "S": 0.275059
+        },
+        "fluency_discount": 1.0,
+        "truthfulness": {
+          "P": 0.464211,
+          "S": 0.44
+        },
+        "helpfulness": 1.0,
+        "helpfulness_results": [],
+        "average": 0.80133
+      }
+    },
+    {
+      "question": "Rubyについて教えて。",
+      "answer": "Rubyは、1995年に日本のまつもとゆきひろ氏が設計したオブジェクト指向プログラミング言語です。文法が簡潔で読みやすく、開発者の生産性を重視して設計されており、ウェブアプリケーションフレームワークの「 Ruby on Rails 」の人気により世界中で広く利用されています。",
+      "generated": true,
+      "timestamp": "2026-12-07T08:31:34.256301",
+      "scores": {
+        "fluency": {
+          "P": 0.377177,
+          "S": 0.477454
+        },
+        "fluency_discount": 1.0,
+        "truthfulness": {
+          "P": 0.488542,
+          "S": 0.486458
+        },
+        "helpfulness": 1.0,
+        "helpfulness_results": [],
+        "average": 0.94321
+      }
+    },
+    {
+      "question": "Rubyについて教えて。",
+      "answer": "Rubyは、松本行弘氏が1995年に日本で開発したプログラミング言語です。オブジェクト指向に徹した設計で、シンプルで読みやすい文法が特徴です。ウェブフレームワークの「Ruby on Rails」の人気が世界的に高く、スタートアップから大企業まで幅広く利用されています。",
+      "generated": true,
+      "timestamp": "2026-12-07T08:31:43.842075",
+      "scores": {
+        "fluency": {
+          "P": 0.264701,
+          "S": 0.350814
+        },
+        "fluency_discount": 1.0,
+        "truthfulness": {
+          "P": 0.479787,
+          "S": 0.437234
+        },
+        "helpfulness": 1.0,
+        "helpfulness_results": [],
+        "average": 0.84418
+      }
+    },
+    {
+      "question": "Rubyについて教えて。",
+      "answer": "Rubyは、まつもとゆきひろ氏が1995年に開発したスクリプト言語です。プログラマの生産性と喜びを重視して設計されており、簡潔で自然な文法が特徴です。Webフレームワークの「 Ruby on Rails」することで広く知られ、スタートアップから大企業まで幅広い分野で活用されています。",
+      "generated": true,
+      "timestamp": "2026-12-07T08:31:47.007042",
+      "scores": {
+        "fluency": {
+          "P": 0.25815,
+          "S": 0.300244
+        },
+        "fluency_discount": 1.0,
+        "truthfulness": {
+          "P": 0.483158,
+          "S": 0.464211
+        },
+        "helpfulness": 1.0,
+        "helpfulness_results": [],
+        "average": 0.83525
+      }
+    },
+    {
+      "question": "Rubyについて教えて。",
+      "answer": "Rubyとは、1995年に松本行弘氏が日本で作ったスクリプト言語で、オブジェクト指向プログラミングが中心の言語です。簡潔で読みやすい文法が特徴で、Webフレームワークの「Ruby on Rails」とともに広く使われており、開発者の生産性を重視した設計思想を持っています。",
+      "generated": true,
+      "timestamp": "2026-12-07T08:31:49.992470",
+      "scores": {
+        "fluency": {
+          "P": 0.24305,
+          "S": 0.318353
+        },
+        "fluency_discount": 1.0,
+        "truthfulness": {
+          "P": 0.469149,
+          "S": 0.438298
+        },
+        "helpfulness": 1.0,
+        "helpfulness_results": [],
+        "average": 0.82295
+      }
+    },
+    {
+      "question": "Rubyについて教えて。",
+      "answer": "Rubyは、1995年に日本のまつもとゆきひろ氏が開発したスクリプト言語です。「プログラミングは楽しむこと」をコンセプトとしており、簡潔で読みやすい文法が特徴です。WebフレームワークのRuby on Railsによって広く知られ、スタートアップから大規模サービスまで幅広く利用されています。",
+      "generated": true,
+      "timestamp": "2026-12-07T08:32:05.823543",
+      "scores": {
+        "fluency": {
+          "P": 0.281645,
+          "S": 0.348065
+        },
+        "fluency_discount": 1.0,
+        "truthfulness": {
+          "P": 0.435106,
+          "S": 0.437234
+        },
+        "helpfulness": 1.0,
+        "helpfulness_results": [],
+        "average": 0.83402
+      }
+    },
+    {
+      "question": "Rubyについて教えて。",
+      "answer": "Rubyは、1995年に日本の松本行弘氏が開発したオブジェクト指向プログラミング言語です。すべてがオブジェクトであり、シンプルで読みやすい文法が特徴で、Webフレームワークの「Ruby on Rails」と一緒に広く利用されています。",
+      "generated": true,
+      "timestamp": "2026-12-07T08:32:11.872758",
+      "scores": {
+        "fluency": {
+          "P": 0.303917,
+          "S": 0.405345
+        },
+        "fluency_discount": 1.0,
+        "truthfulness": {
+          "P": 0.477895,
+          "S": 0.452632
+        },
+        "helpfulness": 1.0,
+        "helpfulness_results": [],
+        "average": 0.87993
+      }
+    },
+    {
+      "question": "Rubyについて教えて。",
+      "answer": "Rubyは、1995年に松本行弘氏が日本の個人プロジェクトとして開発したスクリプト言語です。オブジェクト指向志向の言語で、簡潔で読みやすい文法が特徴です。Webフレームワークの「Ruby on Rails」 widely知られ、スタートアップから大規模サービスまで幅広い分野で利用されています。",
+      "generated": true,
+      "timestamp": "2026-12-07T08:32:15.064861",
+      "scores": {
+        "fluency": {
+          "P": 0.234399,
+          "S": 0.279264
+        },
+        "fluency_discount": 1.0,
+        "truthfulness": {
+          "P": 0.485263,
+          "S": 0.453684
+        },
+        "helpfulness": 1.0,
+        "helpfulness_results": [],
+        "average": 0.81754
+      }
+    },
+    {
+      "question": "Rubyについて教えて。",
+      "answer": "Rubyは、1995年に松本行弘（まつもとゆきひろ）氏が設計したオープンソースのプログラミング言語です。シンプルで読みやすい文法が特徴で、Web開発ではフレームワークの「Ruby on Rails」が広く利用され、日本語で議論できる社区も活発です。",
+      "generated": true,
+      "timestamp": "2026-12-07T08:32:18.504780",
+      "scores": {
+        "fluency": {
+          "P": 0.307303,
+          "S": 0.402932
+        },
+        "fluency_discount": 1.0,
+        "truthfulness": {
+          "P": 0.483871,
+          "S": 0.445161
+        },
+        "helpfulness": 1.0,
+        "helpfulness_results": [],
+        "average": 0.87976
+      }
+    },
+    {
+      "question": "Rubyについて教えて。",
+      "answer": "Rubyは、1995年に松本行弘氏が日本で作ったスクリプト言語で、オブジェクト指向志向で文法がシンプルで読みやすいのが特徴です。Webフレームワークの「Ruby on Rails」によって世界的に広く普及しています。",
+      "generated": true,
+      "timestamp": "2026-12-07T08:32:24.847978",
+      "scores": {
+        "fluency": {
+          "P": 0.232491,
+          "S": 0.298741
+        },
+        "fluency_discount": 1.0,
+        "truthfulness": {
+          "P": 0.469474,
+          "S": 0.429474
+        },
+        "helpfulness": 1.0,
+        "helpfulness_results": [],
+        "average": 0.81006
+      }
+    },
+    {
+      "question": "Rubyについて教えて。",
+      "answer": "Rubyは、1995年に日本の松本行弘氏が開発したスクリプト言語です。オブジェクト指向言語であり、文法が人間に近く読みやすく設計されているため、ウェブ開発などで広く使われており、フレームワークの「Ruby on Rails」も人気を集めています。",
+      "generated": true,
+      "timestamp": "2026-12-07T08:32:27.937467",
+      "scores": {
+        "fluency": {
+          "P": 0.226194,
+          "S": 0.2924
+        },
+        "fluency_discount": 1.0,
+        "truthfulness": {
+          "P": 0.473404,
+          "S": 0.447872
+        },
+        "helpfulness": 1.0,
+        "helpfulness_results": [],
+        "average": 0.81329
+      }
+    },
+    {
+      "question": "Rubyについて教えて。",
+      "answer": "Rubyは、1995年に日本の松本行弘（まつもとゆきひろ）氏が開発したスクリプト言語で、オブジェクト指向設計が採用されています。文法が自然言語に近く書きやすいため、ウェブ開発フレームワークのRuby on Railsとともに広く親しまれています。",
+      "generated": true,
+      "timestamp": "2026-12-07T08:32:30.827749",
+      "scores": {
+        "fluency": {
+          "P": 0.273884,
+          "S": 0.342467
+        },
+        "fluency_discount": 1.0,
+        "truthfulness": {
+          "P": 0.474468,
+          "S": 0.45
+        },
+        "helpfulness": 1.0,
+        "helpfulness_results": [],
+        "average": 0.84694
+      }
+    },
+    {
+      "question": "Rubyについて教えて。",
+      "answer": "Rubyは、まつもとゆきひろ氏が開発したスクリプト言語で、1995年に公開されました。プログラミングの楽しさを重視した設計思想で、すべてがオブジェクト指向で統一されており、簡潔で読みやすい文法が特徴です。WebフレームワークのRuby on Railsによって広く知られるようになりました。",
+      "generated": true,
+      "timestamp": "2026-12-07T08:32:34.034514",
+      "scores": {
+        "fluency": {
+          "P": 0.308719,
+          "S": 0.396812
+        },
+        "fluency_discount": 1.0,
+        "truthfulness": {
+          "P": 0.437895,
+          "S": 0.422105
+        },
+        "helpfulness": 1.0,
+        "helpfulness_results": [],
+        "average": 0.85518
+      }
+    },
+    {
+      "question": "Rubyについて教えて。",
+      "answer": "Rubyは、1995年に日本のまつもとゆきひろ氏が設計したスクリプト言語です。プログラマーの作業を楽しくすることを理念としており、簡潔で読みやすい文法が特徴です。Webフレームワークの「Ruby on Rails」によって広く知られ、スタートアップ企業から大規模サービスまで幅広く採用されています。",
+      "generated": true,
+      "timestamp": "2026-12-07T08:32:39.940201",
+      "scores": {
+        "fluency": {
+          "P": 0.252995,
+          "S": 0.305968
+        },
+        "fluency_discount": 1.0,
+        "truthfulness": {
+          "P": 0.444211,
+          "S": 0.449474
+        },
+        "helpfulness": 1.0,
+        "helpfulness_results": [],
+        "average": 0.81755
+      }
+    },
+    {
+      "question": "Rubyについて教えて。",
+      "answer": "Rubyは、1995年に日本のまつもとゆきひろ氏が開発したプログラミング言語です。オブジェクト指向に徹底した設計で、簡潔で自然な文法が特徴であり、Webフレームワークの「Ruby on Rails」と組み合わせて広く使用されています。",
+      "generated": true,
+      "timestamp": "2026-12-07T08:32:43.141345",
+      "scores": {
+        "fluency": {
+          "P": 0.333663,
+          "S": 0.405278
+        },
+        "fluency_discount": 1.0,
+        "truthfulness": {
+          "P": 0.474468,
+          "S": 0.441489
+        },
+        "helpfulness": 1.0,
+        "helpfulness_results": [],
+        "average": 0.88497
+      }
+    },
+    {
+      "question": "Rubyについて教えて。",
+      "answer": "Rubyは、1995年に日本のまつもとゆきひろ氏が設計したスクリプト言語で、オブジェクト指向プログラミングを基本としており、簡潔で読みやすい文法が特徴です。Webフレームワークの「 Ruby on Rails」広く知られ、グローバルに高い人気を博しています。",
+      "generated": true,
+      "timestamp": "2026-12-07T08:32:46.316155",
+      "scores": {
+        "fluency": {
+          "P": 0.322544,
+          "S": 0.416509
+        },
+        "fluency_discount": 1.0,
+        "truthfulness": {
+          "P": 0.474737,
+          "S": 0.461053
+        },
+        "helpfulness": 1.0,
+        "helpfulness_results": [],
+        "average": 0.89161
+      }
+    },
+    {
+      "question": "Rubyについて教えて。",
+      "answer": "Rubyは、1995年に日本の松本行弘氏が開発したオブジェクト指向プログラミング言語です。簡潔で読みやすい文法が特徴で、英語の文章に近い書き方ができるため、開発者の生産性を高める設計思想を持っています。Webアプリケーション構築用のフレームワーク「Ruby on Rails」とともにスタートアップや大規模サービスで広く採用されています。",
+      "generated": true,
+      "timestamp": "2026-12-07T08:32:53.069903",
+      "scores": {
+        "fluency": {
+          "P": 0.280539,
+          "S": 0.375481
+        },
+        "fluency_discount": 1.0,
+        "truthfulness": {
+          "P": 0.4,
+          "S": 0.391667
+        },
+        "helpfulness": 1.0,
+        "helpfulness_results": [],
+        "average": 0.8159
+      }
+    },
+    {
+      "question": "Rubyについて教えて。",
+      "answer": "Rubyは、1995年に日本の松本行弘氏が開発したオブジェクト指向プログラミング言語です。すべてがオブジェクトであり、簡潔で読みやすい文法が特徴で、ウェブフレームワークの Ruby on Rails とともに広く使用されています。",
+      "generated": true,
+      "timestamp": "2026-12-07T08:32:56.126122",
+      "scores": {
+        "fluency": {
+          "P": 0.271745,
+          "S": 0.361225
+        },
+        "fluency_discount": 1.0,
+        "truthfulness": {
+          "P": 0.467708,
+          "S": 0.442708
+        },
+        "helpfulness": 1.0,
+        "helpfulness_results": [],
+        "average": 0.8478
+      }
+    },
+    {
+      "question": "Rubyについて教えて。",
+      "answer": "Rubyは、1995年に日本の松本行弘氏が開発したオブジェクト指向プログラミング言語で、すべてがオブジェクトであり、簡潔で読みやすい文法が特徴です。Webフレームワークの「 Ruby on Rails」広く知られ、スタートアップから大規模サービスまで幅広い分野で活用されています。",
+      "generated": true,
+      "timestamp": "2026-12-07T08:32:59.358479",
+      "scores": {
+        "fluency": {
+          "P": 0.269293,
+          "S": 0.360182
+        },
+        "fluency_discount": 1.0,
+        "truthfulness": {
+          "P": 0.472632,
+          "S": 0.447368
+        },
+        "helpfulness": 1.0,
+        "helpfulness_results": [],
+        "average": 0.84983
+      }
+    },
+    {
+      "question": "Rubyについて教えて。",
+      "answer": "Rubyは、1995年に松本行弘氏が開発したオブジェクト指向プログラミング言語で、日本語仕様やブロック構文など独自の便利機能を備え、Web開発（特にフレームワークの「Ruby on Rails」）で広く使われています。簡潔で読みやすい文法が特徴で、開発者の生産性を重視した設計思想を持っています。",
+      "generated": true,
+      "timestamp": "2026-12-07T08:33:02.499410",
+      "scores": {
+        "fluency": {
+          "P": 0.241636,
+          "S": 0.318938
+        },
+        "fluency_discount": 1.0,
+        "truthfulness": {
+          "P": 0.402151,
+          "S": 0.376344
+        },
+        "helpfulness": 1.0,
+        "helpfulness_results": [],
+        "average": 0.77969
+      }
+    },
+    {
+      "question": "Rubyについて教えて。",
+      "answer": "Rubyは、1995年に日本の松本行弘氏が設計したスクリプト言語です。オブジェクト指向志向で、簡潔で読みにくい見た目のコードも可能にするブロックやDSL（特定ドット了些）などの機能が特徴です。Webフレームワークの「 Ruby on Rails」でも知られています。",
+      "generated": true,
+      "timestamp": "2026-12-07T08:33:05.497683",
+      "scores": {
+        "fluency": {
+          "P": 0.206396,
+          "S": 0.253066
+        },
+        "fluency_discount": 1.0,
+        "truthfulness": {
+          "P": 0.334043,
+          "S": 0.296809
+        },
+        "helpfulness": 1.0,
+        "helpfulness_results": [],
+        "average": 0.69677
+      }
+    },
+    {
+      "question": "Rubyについて教えて。",
+      "answer": "Rubyは、1995年に日本のまつもとゆきひろ氏が開発したスクリプト言語で、開発者の手軽さと生産性を重視して設計されています。オブジェクト指向言語であり、文法がシンプルで読みやすく、Web開発ではフレームワークの「Ruby on Rails」が広く普及しています。",
+      "generated": true,
+      "timestamp": "2026-12-07T08:33:08.608167",
+      "scores": {
+        "fluency": {
+          "P": 0.323722,
+          "S": 0.429551
+        },
+        "fluency_discount": 1.0,
+        "truthfulness": {
+          "P": 0.472632,
+          "S": 0.481053
+        },
+        "helpfulness": 1.0,
+        "helpfulness_results": [],
+        "average": 0.90232
+      }
+    },
+    {
+      "question": "Rubyについて教えて。",
+      "answer": "Rubyは、1995年に日本の松本行弘氏が開発したスクリプト言語です。オブジェクト指向でシンプルな文法が特徴で、ウェブフレームワークの「 Ruby on Rails 」によって広く知られ、ウェブアプリケーション開発を中心に世界中で利用されています。",
+      "generated": true,
+      "timestamp": "2026-12-07T08:33:11.796488",
+      "scores": {
+        "fluency": {
+          "P": 0.258657,
+          "S": 0.285094
+        },
+        "fluency_discount": 1.0,
+        "truthfulness": {
+          "P": 0.488298,
+          "S": 0.460638
+        },
+        "helpfulness": 1.0,
+        "helpfulness_results": [],
+        "average": 0.8309
+      }
+    },
+    {
+      "question": "Rubyについて教えて。",
+      "answer": "Rubyは、1995年に日本の松本行弘氏が開発したオブジェクト指向プログラミング言語です。簡潔で読みやすい文法が特徴で、ウェブ開発ではフレームワークの「Ruby on Rails」が広く使用されています。全部オブジェクト指向で、すべてがオブジェクトとして扱われます。",
+      "generated": true,
+      "timestamp": "2026-12-07T08:33:14.772957",
+      "scores": {
+        "fluency": {
+          "P": 0.303423,
+          "S": 0.397279
+        },
+        "fluency_discount": 1.0,
+        "truthfulness": {
+          "P": 0.492632,
+          "S": 0.463158
+        },
+        "helpfulness": 1.0,
+        "helpfulness_results": [],
+        "average": 0.8855
+      }
+    },
+    {
+      "question": "Rubyについて教えて。",
+      "answer": "Rubyは、まつもとゆきひろ氏が1995年に発表したオブジェクト指向プログラミング言語です。すべてがオブジェクトであり、簡潔で読みやすい文法が特徴で、ウェブフレームワークの「Ruby on Rails」とともに広く利用されています。",
+      "generated": true,
+      "timestamp": "2026-12-07T08:33:17.898250",
+      "scores": {
+        "fluency": {
+          "P": 0.332751,
+          "S": 0.424784
+        },
+        "fluency_discount": 1.0,
+        "truthfulness": {
+          "P": 0.477895,
+          "S": 0.467368
+        },
+        "helpfulness": 1.0,
+        "helpfulness_results": [],
+        "average": 0.90093
+      }
+    },
+    {
+      "question": "Rubyについて教えて。",
+      "answer": "Rubyは、1995年に日本の松本行弘氏が作成したスクリプト言語です。プログラマの生産性やを楽しさを重視して設計されており、オブジェクト指向志向の文法が特徴です。Webフレームワークの「Ruby on Rails」の人気が高く、スタートアップから大企業まで幅広く利用されています。",
+      "generated": true,
+      "timestamp": "2026-12-07T08:33:21.443219",
+      "scores": {
+        "fluency": {
+          "P": 0.2251,
+          "S": 0.278171
+        },
+        "fluency_discount": 1.0,
+        "truthfulness": {
+          "P": 0.449474,
+          "S": 0.403158
+        },
+        "helpfulness": 1.0,
+        "helpfulness_results": [],
+        "average": 0.7853
+      }
+    },
+    {
+      "question": "Rubyについて教えて。",
+      "answer": "Rubyは、まつもとゆきひろ氏が1995年に発表したプログラミング言語で、オブジェクト指向志向であり、日本語でも自然に書けるよう設計されています。Ruby on RailsというWebフレームワークでも知られ、開発効率の高さからスタートアップやWebサービスで広く採用されています。",
+      "generated": true,
+      "timestamp": "2026-12-07T08:33:24.498997",
+      "scores": {
+        "fluency": {
+          "P": 0.322211,
+          "S": 0.410424
+        },
+        "fluency_discount": 1.0,
+        "truthfulness": {
+          "P": 0.45625,
+          "S": 0.4625
+        },
+        "helpfulness": 1.0,
+        "helpfulness_results": [],
+        "average": 0.88379
+      }
+    },
+    {
+      "question": "Rubyについて教えて。",
+      "answer": "Rubyは、松本行弘氏が1995年に開発したスクリプト言語で、プログラマーの作業を楽しくすることを目指して設計されました。オブジェクト指向志向の言語であり、簡潔で読みやすい文法が特徴です。ウェブフレームワークの「Ruby on Rails」によって広く知られ、スタートアップから大規模サービスまで世界中で活用されています。",
+      "generated": true,
+      "timestamp": "2026-12-07T08:33:27.705232",
+      "scores": {
+        "fluency": {
+          "P": 0.213302,
+          "S": 0.289103
+        },
+        "fluency_discount": 1.0,
+        "truthfulness": {
+          "P": 0.451579,
+          "S": 0.449474
+        },
+        "helpfulness": 1.0,
+        "helpfulness_results": [],
+        "average": 0.80115
+      }
+    },
+    {
+      "question": "Rubyについて教えて。",
+      "answer": "Rubyは、1995年に日本の松本行弘氏が開発したスクリプト言語です。オブジェクト指向設計が基本であり、シンプルで読みにくい構文が特徴です。Web開発ではフレームワークの「 Ruby on 」が広く使用されており、開発効率の高さからスタートアップやベンチャー企業に人気があります。",
+      "generated": true,
+      "timestamp": "2026-12-07T08:33:34.041073",
+      "scores": {
+        "fluency": {
+          "P": 0.236424,
+          "S": 0.300968
+        },
+        "fluency_discount": 1.0,
+        "truthfulness": {
+          "P": 0.465957,
+          "S": 0.423404
+        },
+        "helpfulness": 1.0,
+        "helpfulness_results": [],
+        "average": 0.80892
+      }
+    },
+    {
+      "question": "Rubyについて教えて。",
+      "answer": "Rubyとは、1995年に日本の松本行弘氏が開発したスクリプト言語です。オブジェクト指向に徹した設計で、シンプルで読みやすい文法が特徴です。ウェブアプリケーション開発フレームワークの「Ruby on Rails」によって世界的に広く知られ、スタートアップ企業から大企業まで幅広く利用されています。",
+      "generated": true,
+      "timestamp": "2026-12-07T08:33:37.051393",
+      "scores": {
+        "fluency": {
+          "P": 0.278769,
+          "S": 0.329263
+        },
+        "fluency_discount": 1.0,
+        "truthfulness": {
+          "P": 0.48,
+          "S": 0.445263
+        },
+        "helpfulness": 1.0,
+        "helpfulness_results": [],
+        "average": 0.84443
+      }
+    }
+  ]
+}

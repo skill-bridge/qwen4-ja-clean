@@ -1,0 +1,601 @@
+{
+  "input_hash": "ed96d5054a19d522c079d434b83bd0f8aaf1bfdc",
+  "metadata_hash": "8fbdf689aebfcf3d1e8dabed728b13999cbd516b",
+  "answers": [
+    {
+      "question": "つるかめ算について教えて。",
+      "answer": "つるかめ算は、鶏と亀のように頭の合計数と足の合計数が与えられたときに、それぞれ何匹いるかを求める算数問題です。仮定法や表を使って解くことができ、連立方程式の基礎となる代表的な問題です。",
+      "generated": true,
+      "timestamp": "2026-12-07T08:31:31.024645",
+      "scores": {
+        "fluency": {
+          "P": 0.93936
+        },
+        "fluency_discount": 1.0,
+        "truthfulness": {
+          "P": 0.928736
+        },
+        "helpfulness": 1.0,
+        "helpfulness_results": [],
+        "average": 0.95603
+      }
+    },
+    {
+      "question": "つるかめ算について教えて。",
+      "answer": "つるかめ算は、2種類の物の総数と合計値から、それぞれの個数を求める算数の問題です。例えば、鶴と亀の脚の総数からそれぞれの頭数を求めるように、方程式や図を用いて解く方法が定番的に用いられます。",
+      "generated": true,
+      "timestamp": "2026-12-07T08:31:33.925890",
+      "scores": {
+        "fluency": {
+          "P": 0.990485
+        },
+        "fluency_discount": 1.0,
+        "truthfulness": {
+          "P": 0.961798
+        },
+        "helpfulness": 1.0,
+        "helpfulness_results": [],
+        "average": 0.98409
+      }
+    },
+    {
+      "question": "つるかめ算について教えて。",
+      "answer": "つるかめ算は、2種類の対象の合計数と合計値から、それぞれの個数を求める問題で、「すべてAだった場合」との差を1つ差し替えたときの変化量で割ることで解けます。",
+      "generated": true,
+      "timestamp": "2026-12-07T08:31:43.743745",
+      "scores": {
+        "fluency": {
+          "P": 0.842438
+        },
+        "fluency_discount": 1.0,
+        "truthfulness": {
+          "P": 0.827778
+        },
+        "helpfulness": 0.0,
+        "helpfulness_results": [
+          [
+            "算数",
+            0.0
+          ]
+        ],
+        "average": 0.55674
+      }
+    },
+    {
+      "question": "つるかめ算について教えて。",
+      "answer": "つるかめ算は、2種類の物の合計数と合計値からそれぞれの個数を求める問題で、鶴は2本の足、亀は4本の足と仮定して、足の合計数の差から答えを導きます。小学生の算数で扱われる代表的な問題です。",
+      "generated": true,
+      "timestamp": "2026-12-07T08:31:46.521398",
+      "scores": {
+        "fluency": {
+          "P": 0.918138
+        },
+        "fluency_discount": 1.0,
+        "truthfulness": {
+          "P": 1.0
+        },
+        "helpfulness": 1.0,
+        "helpfulness_results": [],
+        "average": 0.97271
+      }
+    },
+    {
+      "question": "つるかめ算について教えて。",
+      "answer": "つるかめ算とは、2種類の物の総数と合計値が分かっていることから、それぞれの物の個数を求める算数の問題です。例えば、鶴と亀の合計の頭の数と脚の本数から各匹数を求めます。方程式を使わずに、仮定と差から算術的に解く方法として小学算数で習います。",
+      "generated": true,
+      "timestamp": "2026-12-07T08:31:49.905611",
+      "scores": {
+        "fluency": {
+          "P": 0.980035
+        },
+        "fluency_discount": 1.0,
+        "truthfulness": {
+          "P": 0.965957
+        },
+        "helpfulness": 1.0,
+        "helpfulness_results": [],
+        "average": 0.982
+      }
+    },
+    {
+      "question": "つるかめ算について教えて。",
+      "answer": "つるかめ算は、2種類の物の頭の問題と脚の合計数から、それぞれの数を求める小学生の算数問題です。「全部で2頭で脚は6本、ウサギとキツネは何匹？」のように、鶴は2本、亀は4本という条件で解きます。方程式を使わずに仮定から差で考える解法が特徴です。",
+      "generated": true,
+      "timestamp": "2026-12-07T08:32:05.758208",
+      "scores": {
+        "fluency": {
+          "P": 0.919383
+        },
+        "fluency_discount": 1.0,
+        "truthfulness": {
+          "P": 0.850549
+        },
+        "helpfulness": 1.0,
+        "helpfulness_results": [],
+        "average": 0.92331
+      }
+    },
+    {
+      "question": "つるかめ算について教えて。",
+      "answer": "つるかめ算は、2種類の対象の頭の数と足の数の合計から、それぞれの匹数を求める算数の問題です。例えば、鶴と亀の合計頭数が10、合計足数が28のとき、鶴は6羽、亀は4匹と求められます。 INDIRECTに連立方程式の考え方を応用した問題です。",
+      "generated": true,
+      "timestamp": "2026-12-07T08:32:08.595199",
+      "scores": {
+        "fluency": {
+          "P": 0.937382
+        },
+        "fluency_discount": 1.0,
+        "truthfulness": {
+          "P": 0.830435
+        },
+        "helpfulness": 1.0,
+        "helpfulness_results": [],
+        "average": 0.92261
+      }
+    },
+    {
+      "question": "つるかめ算について教えて。",
+      "answer": "つるかめ算は、2種類の対象の頭の数と足の数の合計から、それぞれの数を求める問題です。例えば、ツルとカメの頭が合わせて何個、足の数が合わせて何本かを基に、それぞれの匹数を計算します。すべてウサギだとして仮いた足を求め、差から調整する方法などで解きます。",
+      "generated": true,
+      "timestamp": "2026-12-07T08:32:14.994634",
+      "scores": {
+        "fluency": {
+          "P": 1.031242
+        },
+        "fluency_discount": 1.0,
+        "truthfulness": {
+          "P": 0.916129
+        },
+        "helpfulness": 0.0,
+        "helpfulness_results": [
+          [
+            "算数",
+            0.0
+          ]
+        ],
+        "average": 0.64912
+      }
+    },
+    {
+      "question": "つるかめ算について教えて。",
+      "answer": "つるかめ算は、2種類の物の総数と合計値から、それぞれの数を求める算数の問題です。例えば、鶴と亀の合計頭数と脚の総数から各匹数を求めます。方程式を使わなくても、仮定した量と実際の差から効率的に解く方法で、小学算数の代表的な問題です。",
+      "generated": true,
+      "timestamp": "2026-12-07T08:32:18.205786",
+      "scores": {
+        "fluency": {
+          "P": 1.023914
+        },
+        "fluency_discount": 1.0,
+        "truthfulness": {
+          "P": 0.93617
+        },
+        "helpfulness": 1.0,
+        "helpfulness_results": [],
+        "average": 0.98669
+      }
+    },
+    {
+      "question": "つるかめ算について教えて。",
+      "answer": "つるかめ算は、鶴と亀の足の総数からそれぞれの頭数を求める問題で、全体の数と合計値が与えられたときに2種類の物の数を求める計算問題です。方程式を使わずに、仮定した時の差から算数的に解く方法で、小学校の算数で広く教えられています。",
+      "generated": true,
+      "timestamp": "2026-12-07T08:32:24.563229",
+      "scores": {
+        "fluency": {
+          "P": 0.941207
+        },
+        "fluency_discount": 1.0,
+        "truthfulness": {
+          "P": 0.957895
+        },
+        "helpfulness": 1.0,
+        "helpfulness_results": [],
+        "average": 0.96637
+      }
+    },
+    {
+      "question": "つるかめ算について教えて。",
+      "answer": "つるかめ算とは、2種類の物の総数と総値が与えられたとき、それぞれの物の数を求める算数問題です。例えば、つるとかめあわせて何頭いるか、脚は合計何本かを求める問題のように、仮定とおきの差から解決します。",
+      "generated": true,
+      "timestamp": "2026-12-07T08:32:27.396117",
+      "scores": {
+        "fluency": {
+          "P": 0.970228
+        },
+        "fluency_discount": 1.0,
+        "truthfulness": {
+          "P": 0.926087
+        },
+        "helpfulness": 1.0,
+        "helpfulness_results": [],
+        "average": 0.96544
+      }
+    },
+    {
+      "question": "つるかめ算について教えて。",
+      "answer": "つるかめ算は、2種類の物の総数と合計値から、それぞれの数の求める問題で、鶴は足が2本、亀は足が4本という設定から名付けられています。すべて片方の物と仮定し、足の数の差からもう片方の数を計算します。",
+      "generated": true,
+      "timestamp": "2026-12-07T08:32:30.400695",
+      "scores": {
+        "fluency": {
+          "P": 0.826387
+        },
+        "fluency_discount": 1.0,
+        "truthfulness": {
+          "P": 0.958242
+        },
+        "helpfulness": 0.0,
+        "helpfulness_results": [
+          [
+            "算数",
+            0.0
+          ]
+        ],
+        "average": 0.59488
+      }
+    },
+    {
+      "question": "つるかめ算について教えて。",
+      "answer": "つるかめ算とは、2種類の数の合計と個数の合計が与えられたときに、それぞれの数を求める問題です。例えば、鶴と亀の足の総数と頭の数から匹数を求めるように、仮定して調整する手法や方程式を使って解く算数の問題で、小学生の教育で定番的に取り上げられます。",
+      "generated": true,
+      "timestamp": "2026-12-07T08:32:33.594075",
+      "scores": {
+        "fluency": {
+          "P": 1.032416
+        },
+        "fluency_discount": 1.0,
+        "truthfulness": {
+          "P": 0.964211
+        },
+        "helpfulness": 1.0,
+        "helpfulness_results": [],
+        "average": 0.99888
+      }
+    },
+    {
+      "question": "つるかめ算について教えて。",
+      "answer": "つるかめ算は、頭の名前と足の本の合計が与えられたとき、ツルとカメの数を求める問題です。例えば、頭が8つ、足が22本の場合、カメは5匹、ツルは3匹と求められます。算数の代表的な応用問題です。",
+      "generated": true,
+      "timestamp": "2026-12-07T08:32:36.707671",
+      "scores": {
+        "fluency": {
+          "P": 0.851854
+        },
+        "fluency_discount": 1.0,
+        "truthfulness": {
+          "P": 0.884706
+        },
+        "helpfulness": 1.0,
+        "helpfulness_results": [],
+        "average": 0.91219
+      }
+    },
+    {
+      "question": "つるかめ算について教えて。",
+      "answer": "つるかめ算は、頭の数と足の数の2つの条件から、鶴とかめそれぞれの匹数を求める問題です。鶴は足が2本、かめは4本あるとして、仮定した全ての動物の足の本数と実際の足の本数の差から、それぞれの匹数を計算していきます。",
+      "generated": true,
+      "timestamp": "2026-12-07T08:32:42.878234",
+      "scores": {
+        "fluency": {
+          "P": 0.868779
+        },
+        "fluency_discount": 1.0,
+        "truthfulness": {
+          "P": 0.989362
+        },
+        "helpfulness": 0.0,
+        "helpfulness_results": [
+          [
+            "算数",
+            0.0
+          ]
+        ],
+        "average": 0.61938
+      }
+    },
+    {
+      "question": "つるかめ算について教えて。",
+      "answer": "つるかめ算とは、2種類の物の総数と合計値が与えられたときに、それぞれの数の割合を求める問題で、「つるの頭の数」と「かめの変数の数」が異なることに着目して解きます。高校入学以前は、すべてつる、またはすべてかめと仮定して差から求める方法で解かれ、中学入試で頻出する問題です。",
+      "generated": true,
+      "timestamp": "2026-12-07T08:32:46.285184",
+      "scores": {
+        "fluency": {
+          "P": 0.815927
+        },
+        "fluency_discount": 1.0,
+        "truthfulness": {
+          "P": 0.902222
+        },
+        "helpfulness": 0.0,
+        "helpfulness_results": [
+          [
+            "算数",
+            0.0
+          ]
+        ],
+        "average": 0.57272
+      }
+    },
+    {
+      "question": "つるかめ算について教えて。",
+      "answer": "つるかめ算は、鶴と亀の頭の数と脚の合計数からそれぞれの匹数を求める日本の伝統的な算数問題です。基本的には、全部で2本足と4本足の動物が何匹ずついるかを、置換や連立方程式の考え方を使って求める問題で、小学算数で習います。",
+      "generated": true,
+      "timestamp": "2026-12-07T08:32:52.532208",
+      "scores": {
+        "fluency": {
+          "P": 0.876629
+        },
+        "fluency_discount": 1.0,
+        "truthfulness": {
+          "P": 0.930526
+        },
+        "helpfulness": 1.0,
+        "helpfulness_results": [],
+        "average": 0.93572
+      }
+    },
+    {
+      "question": "つるかめ算について教えて。",
+      "answer": "つるかめ算とは、鶴と亀の足の数を求めるといった問題で、2種類の対象の頭の手数和と足の手数和からそれぞれの数を求める算数問題です。鶴は足が2本、亀は足が4本なので、仮定して差を出すことで解けるタイプの問題であり、小学生の算数で頻出します。",
+      "generated": true,
+      "timestamp": "2026-12-07T08:32:55.942120",
+      "scores": {
+        "fluency": {
+          "P": 0.791814
+        },
+        "fluency_discount": 1.0,
+        "truthfulness": {
+          "P": 0.888421
+        },
+        "helpfulness": 1.0,
+        "helpfulness_results": [],
+        "average": 0.89341
+      }
+    },
+    {
+      "question": "つるかめ算について教えて。",
+      "answer": "つるかめ算とは、2種類の物の総数と合計値からそれぞれの物の個数を求める問題で、ツルとカメの脚の本数から頭数を求めることに由来します。例えば、ツルは脚が2本、カメは4本で、脚の総数が分かったとき、仮定した数と実際の差から正しい数を算出します。",
+      "generated": true,
+      "timestamp": "2026-12-07T08:32:59.197612",
+      "scores": {
+        "fluency": {
+          "P": 0.795057
+        },
+        "fluency_discount": 1.0,
+        "truthfulness": {
+          "P": 0.950538
+        },
+        "helpfulness": 0.0,
+        "helpfulness_results": [
+          [
+            "算数",
+            0.0
+          ]
+        ],
+        "average": 0.58186
+      }
+    },
+    {
+      "question": "つるかめ算について教えて。",
+      "answer": "つるかめ算は、頭の高さと脚の数の合計から、ウサギとカメの匹数を求める日本の伝統的な算数問題で、方程式を用いず仮定と調整によって解く方法が特徴です。",
+      "generated": true,
+      "timestamp": "2026-12-07T08:33:01.821492",
+      "scores": {
+        "fluency": {
+          "P": 0.703395
+        },
+        "fluency_discount": 1.0,
+        "truthfulness": {
+          "P": 0.834783
+        },
+        "helpfulness": 1.0,
+        "helpfulness_results": [],
+        "average": 0.84606
+      }
+    },
+    {
+      "question": "つるかめ算について教えて。",
+      "answer": "つるかめ算は、2種類のものの合計数と合計値から、それぞれの個数を求める問題で、例えば鶴と亀の足の本数を基にした計算です。式と図を使って差や比を整理し、 INDIRECT に解を導く算数問題で、小学5年生程度の割合・単位の単元で扱われます。",
+      "generated": true,
+      "timestamp": "2026-12-07T08:33:05.422656",
+      "scores": {
+        "fluency": {
+          "P": 0.896054
+        },
+        "fluency_discount": 1.0,
+        "truthfulness": {
+          "P": 0.819149
+        },
+        "helpfulness": 1.0,
+        "helpfulness_results": [],
+        "average": 0.90507
+      }
+    },
+    {
+      "question": "つるかめ算について教えて。",
+      "answer": "つるかめ算は、頭の名前と足の合計数から、ウサギとカメの頭の数それぞれを求める算数のお題で、方程式を使わずに、すべての動物が両方の種類だと仮定して差から求める方法で解きます。",
+      "generated": true,
+      "timestamp": "2026-12-07T08:33:08.266526",
+      "scores": {
+        "fluency": {
+          "P": 0.750556
+        },
+        "fluency_discount": 1.0,
+        "truthfulness": {
+          "P": 0.938272
+        },
+        "helpfulness": 1.0,
+        "helpfulness_results": [],
+        "average": 0.89628
+      }
+    },
+    {
+      "question": "つるかめ算について教えて。",
+      "answer": "つるかめ算とは、2種類のものの総数と合計値から、それぞれの数を求める問題で、ツルとカメの足の本数を利用して解きます。例えば、ツルとカメの頭が合わせて何頭、足が何本かを求める問題で、仮定法や式を立てて解くことで、元素の数を導きます。",
+      "generated": true,
+      "timestamp": "2026-12-07T08:33:11.649969",
+      "scores": {
+        "fluency": {
+          "P": 0.915558
+        },
+        "fluency_discount": 1.0,
+        "truthfulness": {
+          "P": 0.939785
+        },
+        "helpfulness": 0.0,
+        "helpfulness_results": [
+          [
+            "算数",
+            0.0
+          ]
+        ],
+        "average": 0.61845
+      }
+    },
+    {
+      "question": "つるかめ算について教えて。",
+      "answer": "つるかめ算は、2種類の物の総数と合計値から、それぞれの個数を求める算数の問題で、鶴は足が2本、亀は足が4本という設定から名前が来ています。仮定して求める差から答えを求める方法と、方程式を使って解く方法があります。",
+      "generated": true,
+      "timestamp": "2026-12-07T08:33:14.408324",
+      "scores": {
+        "fluency": {
+          "P": 0.929743
+        },
+        "fluency_discount": 1.0,
+        "truthfulness": {
+          "P": 0.974468
+        },
+        "helpfulness": 1.0,
+        "helpfulness_results": [],
+        "average": 0.96807
+      }
+    },
+    {
+      "question": "つるかめ算について教えて。",
+      "answer": "つるかめ算とは、2種類の物の総数と合計値からそれぞれの数を求める問題で、頭と足の合計からウサギとカエルの数を求めるように、鶴と亀の足の本数から匹数を求める問題です。計算の過程で仮定と実際の違いから調整を行い、論理的な思考力を養う教材として親しまれています。",
+      "generated": true,
+      "timestamp": "2026-12-07T08:33:17.792510",
+      "scores": {
+        "fluency": {
+          "P": 0.826336
+        },
+        "fluency_discount": 1.0,
+        "truthfulness": {
+          "P": 0.829167
+        },
+        "helpfulness": 0.0,
+        "helpfulness_results": [
+          [
+            "算数",
+            0.0
+          ]
+        ],
+        "average": 0.55183
+      }
+    },
+    {
+      "question": "つるかめ算について教えて。",
+      "answer": "つるかめ算は、高校入試などの数学で出題される文章問題の一種で、ツルとカメの脚の本数と同じように、2種類の物それぞれの1個あたりの量と合計の個数・合計の量から、それぞれの個数を求める問題です。",
+      "generated": true,
+      "timestamp": "2026-12-07T08:33:20.987296",
+      "scores": {
+        "fluency": {
+          "P": 0.86637
+        },
+        "fluency_discount": 1.0,
+        "truthfulness": {
+          "P": 0.923596
+        },
+        "helpfulness": 0.0,
+        "helpfulness_results": [
+          [
+            "算数",
+            0.0
+          ]
+        ],
+        "average": 0.59666
+      }
+    },
+    {
+      "question": "つるかめ算について教えて。",
+      "answer": "つるかめ算は、鶴と亀のように頭の数と足の数の合計から、それぞれの匹数を求める算数問題で、小学校で教えられます。鶴は足が2本、亀は足が4本なので、仮に全員が一方だと置いて差からもう一方の匹数を計算します。",
+      "generated": true,
+      "timestamp": "2026-12-07T08:33:24.260705",
+      "scores": {
+        "fluency": {
+          "P": 0.855338
+        },
+        "fluency_discount": 1.0,
+        "truthfulness": {
+          "P": 0.9
+        },
+        "helpfulness": 1.0,
+        "helpfulness_results": [],
+        "average": 0.91845
+      }
+    },
+    {
+      "question": "つるかめ算について教えて。",
+      "answer": "つるかめ算は、2種類の対象の頭の数と足の数の合計から、それぞれの数を求める問題です。例えば、ウサギとカメの頭と足の本数が与えられたとき、仮定法や方程式を使ってそれぞれの個数を求めます。",
+      "generated": true,
+      "timestamp": "2026-12-07T08:33:27.227462",
+      "scores": {
+        "fluency": {
+          "P": 1.045326
+        },
+        "fluency_discount": 1.0,
+        "truthfulness": {
+          "P": 0.893023
+        },
+        "helpfulness": 0.0,
+        "helpfulness_results": [
+          [
+            "算数",
+            0.0
+          ]
+        ],
+        "average": 0.64612
+      }
+    },
+    {
+      "question": "つるかめ算について教えて。",
+      "answer": "つるかめ算は、2種類の物の総数と合計値が与えられたときに、それぞれの物の個数を求める問題です。例えば、鶴と亀の合計頭数と合計脚数から、それぞれの匹数を出す問題で、方程式や図を使うことで解きます。",
+      "generated": true,
+      "timestamp": "2026-12-07T08:33:33.866442",
+      "scores": {
+        "fluency": {
+          "P": 1.010723
+        },
+        "fluency_discount": 1.0,
+        "truthfulness": {
+          "P": 0.991111
+        },
+        "helpfulness": 0.0,
+        "helpfulness_results": [
+          [
+            "算数",
+            0.0
+          ]
+        ],
+        "average": 0.66728
+      }
+    },
+    {
+      "question": "つるかめ算について教えて。",
+      "answer": "つるかめ算は、鶴と亀の脚の総数（2×鶴の数＋4×亀の数）からそれぞれの頭の家数求める問題で、 Assumes 全部で2頭と脚の総数が与えられます。高校受験などの算数・数学の頻出分野です。",
+      "generated": true,
+      "timestamp": "2026-12-07T08:33:36.779674",
+      "scores": {
+        "fluency": {
+          "P": 0.683178
+        },
+        "fluency_discount": 1.0,
+        "truthfulness": {
+          "P": 0.723256
+        },
+        "helpfulness": 1.0,
+        "helpfulness_results": [],
+        "average": 0.80214
+      }
+    }
+  ]
+}

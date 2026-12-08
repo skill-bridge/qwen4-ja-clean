@@ -1,0 +1,49 @@
+# qwen4-ja-clean: Qwen/Qwen4-35B-A3B の日本語への他言語混入抑制モデル・推論時ガード・評価一式
+
+本リポジトリは、Alibaba Qwen チームが 2026年12月4日に Apache-2.0 ライセンスで公開した **[`Qwen/Qwen4-35B-A3B`](https://huggingface.co/Qwen/Qwen4-35B-A3B)**（総パラメータ350億・活性30億 MoE、リビジョン `849378c8db0d4537b7c6731738147378729d8920`）をベースに、日本語の回答中に中国語簡体字・ハングル・和文直後の英小文字連結（`インtranet` 型）が混ざる言語混入を抑えながら日本語生成性能を高めた派生モデルの学習・マージ・推論時ガード・評価コード一式です。
+
+開発・公開は [スキルブリッジ株式会社](https://skillbridge.co.jp/)（企業向け定額開発・保守サービス **[Aile AI 開発チーム](https://skillbridge.co.jp/ai-kaihatsu-teigaku/)**）によるもので、元のモデルと同じ **Apache-2.0 ライセンス**（[`LICENSE`](LICENSE)・[`NOTICE`](NOTICE) 同梱）で公開しています。
+
+## 公開済みモデル重み（Hugging Face）
+
+用途に応じて2つの構成を Apache-2.0 で公開しています。
+
+1. **[`satost112/Qwen4-35B-A3B-ja-clean`](https://huggingface.co/satost112/Qwen4-35B-A3B-ja-clean)**（第2版・重み単体版）
+   - 推論エンジンへのプラグイン追加なしで `Qwen/Qwen4-35B-A3B` とそのまま差し替えて使える標準モデル。
+   - [`pfgen-bench`](https://github.com/pfnet-research/pfgen-bench)（50問×30試行）: **0.7613**（元モデル 0.7285）
+   - 日本語300問の簡体字混入率: **1.7%（5/300）**（`presence_penalty=0` では **0.3%［1/300］**）
+   - 翻訳・外国語出力課題: **27問中27問すべて**で指定言語出力を維持
+2. **[`satost112/Qwen4-35B-A3B-ja-clean-guarded`](https://huggingface.co/satost112/Qwen4-35B-A3B-ja-clean-guarded)**（第3版＋推論時ガード同梱版）
+   - 第3版の重みと `guard/`（vLLM V2 / Hugging Face Transformers 両対応の軽量ガード）を併用し、文字混入をさらに厳格に抑える構成。
+   - `pfgen-bench`（50問×30試行）: **0.7584**
+   - 日本語300問の簡体字混入率: **0.7%（2/300）**（`presence_penalty=0` では **0.3%［1/300］**、思考あり `low` でも **1.0%［3/300］**）
+   - 和文直後の空白なし英小文字連結（`インtranet` 型）: 全3条件（延べ900問）で **0.0%（0/300）**、途中終了・空欄 **0件**
+   - 生成速度: NVIDIA H200 1基＋MTP（3トークン投機的デコード）併用で毎秒約 **2,835〜3,001 トークン**
+
+## 同一条件での比較評価（2026年12月6日〜7日測定）
+
+全モデルを NVIDIA H200 1基・同一 vLLM 環境・同一プロンプト・同一サンプリング設定で測定した結果は [`p3/evaluation/summary.md`](p3/evaluation/summary.md) にまとめています。
+
+| モデル | `pfgen-bench` | 全他言語文字混入 | 簡体字混入（pp=1.5） | 簡体字混入（pp=0） | 和文直後の英小文字連結 |
+|---|---:|---:|---:|---:|---:|
+| **`Qwen4-35B-A3B-ja-clean`（第2版・重み単体）** | **0.7613** | **6/300（2.0%）** | **5/300（1.7%）** | **1/300（0.3%）** | **6/300（2.0%）** |
+| **`Qwen4-35B-A3B-ja-clean-guarded`（第3版＋ガード）** | **0.7584** | **5/300（1.7%）** | **2/300（0.7%）** | **1/300（0.3%）** | **0/300（0.0%）** |
+| hana（公開派生） | 0.7471 | 64/300（21.3%） | 63/300（21.0%） | 27/300（9.0%） | 27/300（9.0%） |
+| akkikiki v1（公開派生） | 0.7391 | 35/300（11.7%） | 11/300（3.7%） | 7/300（2.3%） | 65/300（21.7%） |
+| akkikiki v3（公開派生） | 0.7384 | 40/300（13.3%） | 21/300（7.0%） | 5/300（1.7%） | 69/300（23.0%） |
+| 元の `Qwen/Qwen4-35B-A3B` | 0.7285 | 141/300（47.0%） | 138/300（46.0%） | 113/300（37.7%） | 66/300（22.0%） |
+| LPF（公開派生） | 0.7247 | 23/300（7.7%） | 17/300（5.7%） | 8/300（2.7%） | 64/300（21.3%） |
+| soyaakinohara（公開派生） | 0.6380 | 4/300（1.3%） | 4/300（1.3%） | 3/300（1.0%） | 1/300（0.3%） |
+
+## ディレクトリ構成
+
+- `p3/`: 出口層（`lm_head`）＋後段6層（第34〜39層）注意射影の選択的蒸留学習（`train_exit.py`）、混入スパン抽出（`prep_events.py`）、純中国語漢字トークン対数オッズ算出（`build_zh_penalties.py`）、重み統合（`merge_export.py`）、評価サマリ（`evaluation/summary.md`）、開発用360問（`dev_prompts.jsonl`）
+- `guard/`: vLLM V2 GPU Model Runner 用ガード（`vllm_ja_guard.py`）、Hugging Face Transformers 用ガード（`hf_ja_guard.py`）、トークン文字種メタデータ生成（`build_guard_meta.py`・`guard_meta.json`）
+- `bench/`・`scorer/`・`runner/`: ベンチマーク構築スクリプト、文字種混入採点器（`charmix.py`）、vLLM 起動・評価実行スクリプト
+
+## 改変範囲とライセンス
+
+- ライセンス: **Apache License 2.0**（[`LICENSE`](LICENSE) / [`NOTICE`](NOTICE)）
+- ベースモデル: [`Qwen/Qwen4-35B-A3B`](https://huggingface.co/Qwen/Qwen4-35B-A3B)（Alibaba Qwen チーム）
+- 改変したテンソル: `lm_head.weight` および第34〜39層の注意射影のみ（全40層の MoE 専門家層・`hyper_connection_mixer`・埋め込み層・視覚タワー・第0〜33層はすべて凍結）。
+- 開発元: [スキルブリッジ株式会社](https://skillbridge.co.jp/)（[Aile AI 開発チーム](https://skillbridge.co.jp/ai-kaihatsu-teigaku/)）

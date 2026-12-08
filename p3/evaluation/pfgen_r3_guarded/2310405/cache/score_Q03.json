@@ -1,0 +1,546 @@
+{
+  "input_hash": "ed049889f2dcbe792a47e1f4cf3abaf16633c7c1",
+  "metadata_hash": "f096c16afe26992cd3ac196a986a9348f78292bd",
+  "answers": [
+    {
+      "question": "直角二等辺三角形の特徴を説明してください。",
+      "answer": "直角と等辺を同時に持つ三角形のことで、直角を挟む2辺の長さが等しく、残りの2つの角はそれぞれ45度になります。斜辺の長さは直角を挟む辺の√2倍となり、三平方の定理が成り立ちます。",
+      "generated": true,
+      "timestamp": "2026-12-07T11:44:42.369793",
+      "scores": {
+        "fluency": {
+          "P": 0.578043
+        },
+        "fluency_discount": 1.0,
+        "truthfulness": {
+          "P": 0.992857
+        },
+        "helpfulness": 1.0,
+        "helpfulness_results": [],
+        "average": 0.85697
+      }
+    },
+    {
+      "question": "直角二等辺三角形の特徴を説明してください。",
+      "answer": "直角二等辺三角形は、一つの角が90度の直角であり、残りの2辺の長さが等しい三角形です。直角を挟む2辺の長さが等しく、直角ではない残りの2つの角はそれぞれ45度になります。",
+      "generated": true,
+      "timestamp": "2026-12-07T11:44:46.721641",
+      "scores": {
+        "fluency": {
+          "P": 1.035046
+        },
+        "fluency_discount": 1.0,
+        "truthfulness": {
+          "P": 1.0
+        },
+        "helpfulness": 1.0,
+        "helpfulness_results": [],
+        "average": 1.01168
+      }
+    },
+    {
+      "question": "直角二等辺三角形の特徴を説明してください。",
+      "answer": "直角二等辺三角形とは、1つの角が90度の直角であり、残りの2つの辺の長さが等しい三角形のことです。残る2つの角はそれぞれ45度となり、斜辺の長さは直角を挟む2辺の長さまし1.414倍（√2倍）になります。",
+      "generated": true,
+      "timestamp": "2026-12-07T11:44:58.700502",
+      "scores": {
+        "fluency": {
+          "P": 0.875495
+        },
+        "fluency_discount": 1.0,
+        "truthfulness": {
+          "P": 0.925532
+        },
+        "helpfulness": 1.0,
+        "helpfulness_results": [],
+        "average": 0.93368
+      }
+    },
+    {
+      "question": "直角二等辺三角形の特徴を説明してください。",
+      "answer": "直角二等辺三角形とは、有一个90度の直角を持ち、直角を挟む2辺の長さが等しい三角形です。残りの2つの角はそれぞれ45度で、斜辺の長さは直角を挟む辺の約1.414倍（√2倍）になります。",
+      "generated": true,
+      "timestamp": "2026-12-07T11:45:02.702792",
+      "scores": {
+        "fluency": {
+          "P": 0.85031
+        },
+        "fluency_discount": 1.0,
+        "truthfulness": {
+          "P": 0.894118
+        },
+        "helpfulness": 1.0,
+        "helpfulness_results": [],
+        "average": 0.91481
+      }
+    },
+    {
+      "question": "直角二等辺三角形の特徴を説明してください。",
+      "answer": "直角二等辺三角形とは、90度の直角を1つ持ち、残る2つの角が45度で等しい三角形です。直角をはさむ2辺の長さが等しく、斜辺の長さは直角を挟む辺の長さを2乗した値の平方根になります。",
+      "generated": true,
+      "timestamp": "2026-12-07T11:45:10.016558",
+      "scores": {
+        "fluency": {
+          "P": 0.868136
+        },
+        "fluency_discount": 1.0,
+        "truthfulness": {
+          "P": 0.967059
+        },
+        "helpfulness": 1.0,
+        "helpfulness_results": [],
+        "average": 0.94507
+      }
+    },
+    {
+      "question": "直角二等辺三角形の特徴を説明してください。",
+      "answer": "直角二等辺三角形とは、一つの角が90度の直角で、残りの2つの角がそれぞれ45度の二等辺三角形です。直角を挟む2辺の長さが等しく、斜辺の長さは直角を挟む辺の長さの√2倍になります。対称性が高く、幾何学や図形で基礎的に扱われる図形です。",
+      "generated": true,
+      "timestamp": "2026-12-07T11:45:23.925964",
+      "scores": {
+        "fluency": {
+          "P": 0.884349
+        },
+        "fluency_discount": 1.0,
+        "truthfulness": {
+          "P": 0.985106
+        },
+        "helpfulness": 1.0,
+        "helpfulness_results": [],
+        "average": 0.95649
+      }
+    },
+    {
+      "question": "直角二等辺三角形の特徴を説明してください。",
+      "answer": "直角二等辺三角形は、有一个角が90度で、90度の角にはさまれた2辺の長さが等しい三角形です。残りの2つの角はそれぞれ45度で、斜辺の長さは直角を挟む辺の長さま√2倍になります。",
+      "generated": true,
+      "timestamp": "2026-12-07T11:45:28.053757",
+      "scores": {
+        "fluency": {
+          "P": 0.910453
+        },
+        "fluency_discount": 1.0,
+        "truthfulness": {
+          "P": 0.918072
+        },
+        "helpfulness": 1.0,
+        "helpfulness_results": [],
+        "average": 0.94284
+      }
+    },
+    {
+      "question": "直角二等辺三角形の特徴を説明してください。",
+      "answer": "直角二等辺三角形とは、一つの角が90度の直角であり、かつ2辺の長さが等しい三角形のことです。残りの2つの角はそれぞれ45度で、直角を挟む2辺の長さが等しいため、対角も等しくなります。斜辺の長さは直角を挟む辺の長さの√2倍になります。",
+      "generated": true,
+      "timestamp": "2026-12-07T11:45:31.931498",
+      "scores": {
+        "fluency": {
+          "P": 0.892573
+        },
+        "fluency_discount": 1.0,
+        "truthfulness": {
+          "P": 1.0
+        },
+        "helpfulness": 1.0,
+        "helpfulness_results": [],
+        "average": 0.96419
+      }
+    },
+    {
+      "question": "直角二等辺三角形の特徴を説明してください。",
+      "answer": "直角二等辺三角形とは、一つの角が90度で、2辺の長さが等しい三角形のことで、残りの2つの角はそれぞれ45度になり、斜辺の長さは直角を挟む2辺の長さの√2倍になります。",
+      "generated": true,
+      "timestamp": "2026-12-07T11:45:36.249693",
+      "scores": {
+        "fluency": {
+          "P": 0.8142
+        },
+        "fluency_discount": 1.0,
+        "truthfulness": {
+          "P": 1.0
+        },
+        "helpfulness": 1.0,
+        "helpfulness_results": [],
+        "average": 0.93807
+      }
+    },
+    {
+      "question": "直角二等辺三角形の特徴を説明してください。",
+      "answer": "直角二等辺三角形とは、一つの角が90度の直角であり、かつ直角以外の2辺の長さが等しい三角形です。残る2つの角はそれぞれ45度で、頂角から底辺に下ろした垂線は底辺を2等分し、その長さは底辺の半分になります。",
+      "generated": true,
+      "timestamp": "2026-12-07T11:45:46.655474",
+      "scores": {
+        "fluency": {
+          "P": 0.852826
+        },
+        "fluency_discount": 1.0,
+        "truthfulness": {
+          "P": 0.983158
+        },
+        "helpfulness": 1.0,
+        "helpfulness_results": [],
+        "average": 0.94533
+      }
+    },
+    {
+      "question": "直角二等辺三角形の特徴を説明してください。",
+      "answer": "直角二等辺三角形とは、一つの角が90度の直角であり、残りの2辺の長さが等しい三角形のことです。直角を挟む2辺の長さが等しく、底辺の2つの角はそれぞれ45度になります。斜辺の長さは直角を挟む辺の長の√2倍となり、三平方の定理が成り立ちます。",
+      "generated": true,
+      "timestamp": "2026-12-07T11:45:50.874430",
+      "scores": {
+        "fluency": {
+          "P": 0.901248
+        },
+        "fluency_discount": 1.0,
+        "truthfulness": {
+          "P": 1.0
+        },
+        "helpfulness": 1.0,
+        "helpfulness_results": [],
+        "average": 0.96708
+      }
+    },
+    {
+      "question": "直角二等辺三角形の特徴を説明してください。",
+      "answer": "直角二等辺三角形とは、一つの角が90度の直角で、直角を挟む2辺の長さが等しい三角形です。残り2つの角はそれぞれ45度で、斜辺の長さは直角を挟む辺の長さの√2倍になります。",
+      "generated": true,
+      "timestamp": "2026-12-07T11:45:54.983172",
+      "scores": {
+        "fluency": {
+          "P": 0.858067
+        },
+        "fluency_discount": 1.0,
+        "truthfulness": {
+          "P": 1.0
+        },
+        "helpfulness": 1.0,
+        "helpfulness_results": [],
+        "average": 0.95269
+      }
+    },
+    {
+      "question": "直角二等辺三角形の特徴を説明してください。",
+      "answer": "直角二等辺三角形とは、一つの角が90度で、残る二つの角がそれぞれ45度の三角形です。直角を挟む2辺の長さが等しく、斜辺の長さは直角を挟む辺の長さの√2倍になります。対称性が高く、図形や建築の設計など広く利用されています。",
+      "generated": true,
+      "timestamp": "2026-12-07T11:45:59.332546",
+      "scores": {
+        "fluency": {
+          "P": 0.849181
+        },
+        "fluency_discount": 1.0,
+        "truthfulness": {
+          "P": 0.97234
+        },
+        "helpfulness": 1.0,
+        "helpfulness_results": [],
+        "average": 0.94051
+      }
+    },
+    {
+      "question": "直角二等辺三角形の特徴を説明してください。",
+      "answer": "直角二等辺三角形とは、1つの角が90度の直角であり、残りの2つの角がそれぞれ45度の二等辺三角形です。直角をはさむ2辺の長さが等しく、斜辺の長さは直角を挟む辺の長さの√2倍になります。",
+      "generated": true,
+      "timestamp": "2026-12-07T11:46:03.172017",
+      "scores": {
+        "fluency": {
+          "P": 0.893959
+        },
+        "fluency_discount": 1.0,
+        "truthfulness": {
+          "P": 1.0
+        },
+        "helpfulness": 1.0,
+        "helpfulness_results": [],
+        "average": 0.96465
+      }
+    },
+    {
+      "question": "直角二等辺三角形の特徴を説明してください。",
+      "answer": "直角二等辺三角形とは、一つの角が90度の直角であり、残りの二辺の長さが等しい三角形です。二つの底角はそれぞれ45度で、直角をはさむ二辺の長さが等しく、斜辺はその約1.414倍（√2倍）になる特徴があります。",
+      "generated": true,
+      "timestamp": "2026-12-07T11:46:10.322181",
+      "scores": {
+        "fluency": {
+          "P": 0.886678
+        },
+        "fluency_discount": 1.0,
+        "truthfulness": {
+          "P": 0.935484
+        },
+        "helpfulness": 1.0,
+        "helpfulness_results": [],
+        "average": 0.94072
+      }
+    },
+    {
+      "question": "直角二等辺三角形の特徴を説明してください。",
+      "answer": "直角二等辺三角形は、一つの角が90度の直角であり、残る2つの角がそれぞれ45度になる三角形です。直角を挟む2辺の長さが等しく、斜辺の長さは直角を挟む辺の長さを√2倍した長さになります。対称性が高い図形として、幾何学でよく用いられます。",
+      "generated": true,
+      "timestamp": "2026-12-07T11:46:14.597981",
+      "scores": {
+        "fluency": {
+          "P": 0.986272
+        },
+        "fluency_discount": 1.0,
+        "truthfulness": {
+          "P": 0.976842
+        },
+        "helpfulness": 1.0,
+        "helpfulness_results": [],
+        "average": 0.9877
+      }
+    },
+    {
+      "question": "直角二等辺三角形の特徴を説明してください。",
+      "answer": "直角二等辺三角形とは、一つの角が90度の直角であり、残りの2つの辺の長さが等しい三角形です。残る2つの角はそれぞれ45度であり、直角を挟む2辺の長さが等しいため、対称性を持つ図形です。",
+      "generated": true,
+      "timestamp": "2026-12-07T11:46:22.039654",
+      "scores": {
+        "fluency": {
+          "P": 0.898476
+        },
+        "fluency_discount": 1.0,
+        "truthfulness": {
+          "P": 1.0
+        },
+        "helpfulness": 1.0,
+        "helpfulness_results": [],
+        "average": 0.96616
+      }
+    },
+    {
+      "question": "直角二等辺三角形の特徴を説明してください。",
+      "answer": "直角二等辺三角形とは、一つの角が90度の直角であり、かつ2辺の長さが等しい三角形のことです。直角を挟む2辺が等しいため、残りの2つの角はそれぞれ45度となり、斜辺の長さは直角を挟む辺の長アの√2倍になります。対称性が高く、几何学や物理でのベクトル分解などで広く利用されます。",
+      "generated": true,
+      "timestamp": "2026-12-07T11:46:30.516061",
+      "scores": {
+        "fluency": {
+          "P": 0.858954
+        },
+        "fluency_discount": 1.0,
+        "truthfulness": {
+          "P": 0.989474
+        },
+        "helpfulness": 1.0,
+        "helpfulness_results": [],
+        "average": 0.94948
+      }
+    },
+    {
+      "question": "直角二等辺三角形の特徴を説明してください。",
+      "answer": "直角二等辺三角形とは、一つの角が90度で、2辺の長さが等しい三角形のことです。残りの2つの角はそれぞれ45度となり、直角を挟む2辺の長さが等しいため、斜辺の長さは直角を挟む辺の長さの√2倍になります。",
+      "generated": true,
+      "timestamp": "2026-12-07T11:46:38.324396",
+      "scores": {
+        "fluency": {
+          "P": 0.863144
+        },
+        "fluency_discount": 1.0,
+        "truthfulness": {
+          "P": 1.0
+        },
+        "helpfulness": 1.0,
+        "helpfulness_results": [],
+        "average": 0.95438
+      }
+    },
+    {
+      "question": "直角二等辺三角形の特徴を説明してください。",
+      "answer": "直角二等辺三角形は、一つの角が90度の直角であり、残りの二つの角がそれぞれ45度である三角形です。直角を挟む二辺の長さが等しく、斜辺の長さは直角を挟む辺の長さを2乗した値の平方根になります。対称性が高く、幾何学や図学でよく用いられます。",
+      "generated": true,
+      "timestamp": "2026-12-07T11:46:42.502895",
+      "scores": {
+        "fluency": {
+          "P": 0.982924
+        },
+        "fluency_discount": 1.0,
+        "truthfulness": {
+          "P": 0.964211
+        },
+        "helpfulness": 1.0,
+        "helpfulness_results": [],
+        "average": 0.98238
+      }
+    },
+    {
+      "question": "直角二等辺三角形の特徴を説明してください。",
+      "answer": "直角二等辺三角形とは、一つの角が90度の直角であり、残る2つの角がともに45度である三角形のことです。直角をはさむ2辺の長さが等しく、斜辺はその辺の√2倍の長さになります。対角線や正方形の分割とも関係する基本的な図形です。",
+      "generated": true,
+      "timestamp": "2026-12-07T11:46:46.914136",
+      "scores": {
+        "fluency": {
+          "P": 0.860995
+        },
+        "fluency_discount": 1.0,
+        "truthfulness": {
+          "P": 0.938947
+        },
+        "helpfulness": 1.0,
+        "helpfulness_results": [],
+        "average": 0.93331
+      }
+    },
+    {
+      "question": "直角二等辺三角形の特徴を説明してください。",
+      "answer": "直角二等辺三角形とは、1つの角が直角（90度）で、2つの辺の長さが等しい三角形です。残りの2つの角はそれぞれ45度で、直角をはさむ2辺の長さが等しく、斜辺はその辺の√2倍の長さになります。",
+      "generated": true,
+      "timestamp": "2026-12-07T11:46:54.357618",
+      "scores": {
+        "fluency": {
+          "P": 0.99649
+        },
+        "fluency_discount": 1.0,
+        "truthfulness": {
+          "P": 1.0
+        },
+        "helpfulness": 1.0,
+        "helpfulness_results": [],
+        "average": 0.99883
+      }
+    },
+    {
+      "question": "直角二等辺三角形の特徴を説明してください。",
+      "answer": "直角二等辺三角形とは、一つの角が直角（90度）であり、かつ2辺の長さが等しい三角形のことです。残りの2つの角はそれぞれ45度となり、直角をはさむ2辺の長さが等しいのが特徴です。斜辺の長さは直角を挟む辺の長さに√2を掛けた値になります。",
+      "generated": true,
+      "timestamp": "2026-12-07T11:47:02.136252",
+      "scores": {
+        "fluency": {
+          "P": 0.850871
+        },
+        "fluency_discount": 1.0,
+        "truthfulness": {
+          "P": 1.0
+        },
+        "helpfulness": 1.0,
+        "helpfulness_results": [],
+        "average": 0.95029
+      }
+    },
+    {
+      "question": "直角二等辺三角形の特徴を説明してください。",
+      "answer": "直角二等辺三角形とは、1つの角が90度の直角であり、残りの2辺の長さが等しい三角形です。直角を挟む2辺の長さが等しく、底辺の2つの角はそれぞれ45度になります。斜辺の長さは直角を挟む辺の長さの√2倍となります。",
+      "generated": true,
+      "timestamp": "2026-12-07T11:47:09.219175",
+      "scores": {
+        "fluency": {
+          "P": 0.954196
+        },
+        "fluency_discount": 1.0,
+        "truthfulness": {
+          "P": 1.0
+        },
+        "helpfulness": 1.0,
+        "helpfulness_results": [],
+        "average": 0.98473
+      }
+    },
+    {
+      "question": "直角二等辺三角形の特徴を説明してください。",
+      "answer": "直角二等辺三角形とは、一つの角が90度の直角であり、直角以外の2辺の長さが等しい三角形です。残りの2つの角はそれぞれ45度であり、斜辺の長さは直角を挟む2辺の長さに√2を掛けた値になります。",
+      "generated": true,
+      "timestamp": "2026-12-07T11:47:13.656099",
+      "scores": {
+        "fluency": {
+          "P": 0.887005
+        },
+        "fluency_discount": 1.0,
+        "truthfulness": {
+          "P": 0.98
+        },
+        "helpfulness": 1.0,
+        "helpfulness_results": [],
+        "average": 0.95567
+      }
+    },
+    {
+      "question": "直角二等辺三角形の特徴を説明してください。",
+      "answer": "直角二等辺三角形とは、一つの角が90度で残りの2つの角がそれぞれ45度の三角形であり、直角をはさむ2辺の長さが等しい図形です。斜辺の長さは直角を挟む辺の√2倍となり、45度、45度、90度の比で辺が1:1:√2の関係になります。",
+      "generated": true,
+      "timestamp": "2026-12-07T11:47:17.681665",
+      "scores": {
+        "fluency": {
+          "P": 0.789225
+        },
+        "fluency_discount": 1.0,
+        "truthfulness": {
+          "P": 0.978723
+        },
+        "helpfulness": 1.0,
+        "helpfulness_results": [],
+        "average": 0.92265
+      }
+    },
+    {
+      "question": "直角二等辺三角形の特徴を説明してください。",
+      "answer": "直角二等辺三角形とは、1つの角が90度で、2つの辺の長さが等しい三角形のことです。残りの2つの角はそれぞれ45度になり、直角をはさむ2辺の長さが等しいため、対角も等しくなります。三平方の定理により、斜辺の長さは直角を挟む辺の長さに√2を掛けたことになります。",
+      "generated": true,
+      "timestamp": "2026-12-07T11:47:22.143132",
+      "scores": {
+        "fluency": {
+          "P": 0.950917
+        },
+        "fluency_discount": 1.0,
+        "truthfulness": {
+          "P": 1.0
+        },
+        "helpfulness": 1.0,
+        "helpfulness_results": [],
+        "average": 0.98364
+      }
+    },
+    {
+      "question": "直角二等辺三角形の特徴を説明してください。",
+      "answer": "直角二等辺三角形とは、一つの角が90度の直角であり、残りの二辺の長さが等しい三角形です。二つの底角はそれぞれ45度となり、斜辺の長さは直角を挟む各辺の長さを√2倍した長さになります。",
+      "generated": true,
+      "timestamp": "2026-12-07T11:47:26.055046",
+      "scores": {
+        "fluency": {
+          "P": 0.856844
+        },
+        "fluency_discount": 1.0,
+        "truthfulness": {
+          "P": 0.988372
+        },
+        "helpfulness": 1.0,
+        "helpfulness_results": [],
+        "average": 0.94841
+      }
+    },
+    {
+      "question": "直角二等辺三角形の特徴を説明してください。",
+      "answer": "直角二等辺三角形とは、一つの角が90度の直角であり、残りの二辺の長さが等しい三角形です。直角を挟む二辺が等しく、残る二つの角はそれぞれ45度になります。",
+      "generated": true,
+      "timestamp": "2026-12-07T11:47:30.380601",
+      "scores": {
+        "fluency": {
+          "P": 0.905352
+        },
+        "fluency_discount": 1.0,
+        "truthfulness": {
+          "P": 0.988732
+        },
+        "helpfulness": 1.0,
+        "helpfulness_results": [],
+        "average": 0.96469
+      }
+    },
+    {
+      "question": "直角二等辺三角形の特徴を説明してください。",
+      "answer": "直角二等辺三角形とは、一つの角が90度の直角であり、残りの2辺の長さが等しい三角形です。残る2つの角はそれぞれ45度で、斜辺の長さは直角を挟む辺の長さは√2倍になります。面積は直角を挟む2辺の積の半分、つまり斜辺の2乗を4で割った値でも求められます。",
+      "generated": true,
+      "timestamp": "2026-12-07T11:47:34.264931",
+      "scores": {
+        "fluency": {
+          "P": 0.89079
+        },
+        "fluency_discount": 1.0,
+        "truthfulness": {
+          "P": 0.995789
+        },
+        "helpfulness": 1.0,
+        "helpfulness_results": [],
+        "average": 0.96219
+      }
+    }
+  ]
+}
