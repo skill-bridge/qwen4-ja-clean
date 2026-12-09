@@ -52,6 +52,9 @@ async def one(client, sem, label, served, p, config, k, out_f, lock, stats):
         kwargs["tools"] = p["tools"]
     if p.get("response_format"):
         kwargs["response_format"] = p["response_format"]
+    # 精度評価（compact/acc_build.py）の問題は種類ごとに上限を持つ。温度 0 で繰り返しに入った回答が文脈長いっぱいまで伸びないようにする
+    if p.get("max_tokens"):
+        kwargs["max_tokens"] = p["max_tokens"]
     key = f"{p['id']}|{config}|{k}"
     async with sem:
         t0 = time.time()

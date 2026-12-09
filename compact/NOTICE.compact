@@ -1,0 +1,21 @@
+NOTICE
+
+This product contains derivative weights and configuration files derived from:
+  Qwen/Qwen4-35B-A3B (revision 849378c8db0d4537b7c6731738147378729d8920)
+  Developed by Alibaba Cloud / Qwen Team
+  Licensed under the Apache License, Version 2.0 (https://huggingface.co/Qwen/Qwen4-35B-A3B)
+
+  and intermediate clean-Japanese exit-distilled weights:
+  satost112/Qwen4-35B-A3B-ja-clean
+  Developed by SkillBridge Inc. (Apache License, Version 2.0)
+
+Modifications Copyright 2026 SkillBridge Inc. (スキルブリッジ株式会社, https://skillbridge.co.jp/)
+Licensed under the Apache License, Version 2.0.
+
+Summary of Structural & Parameter Modifications to Qwen/Qwen4-35B-A3B:
+1. Routed MoE Expert Pruning (num_experts: 256 -> 128):
+   - Across all 40 language-model layers (model.language_model.layers.0..39.mlp) and the 1-layer Multi-Token Prediction head (mtp.layers.0.mlp), experts were ranked by Router-weighted Expert Activation Pruning (REAP: routing weight * expert output L2 norm) across Japanese (75% weight) and multilingual/translation/code/math anchor sequences (25% weight), retaining the top 128 experts per layer and slicing mlp.gate.weight, mlp.experts.gate_up_proj, and mlp.experts.down_proj accordingly.
+2. Layer-1 PLE N-gram Table 19x Bayesian Count-Sketch Folding (ngram_vocab_size_base: 10,000,000 -> 524,288; split_ngram_parts: 128 -> 16):
+   - Compressed the 41.0 GB (20.5B-parameter) Layer-1 Per-Layer Embedding table (model.language_model.layers.1.ple.ple_embedding.ngram_embedding) to 2.15 GB BF16 (~0.60 GB in 4-bit GGUF) using Frequency-Prioritized Bayesian Count-Sketch Hash Folding over 37.6M Qwen4 Japanese/English/Code tokens, updating ngram_heads_vocab_sizes and ngram_heads_offsets in standard Qwen4Moe format.
+3. Quantization-Aware Recovery, Router Recalibration, Exit & MTP Self-Distillation:
+   - Distilled against full-size Qwen4-35B-A3B-ja-clean teacher distributions with group-32 4-bit straight-through fake-quantization noise, updating early-layer (layers 1..6 + PLE key/value) projections, all 40 router gates (mlp.gate.weight), exit-layer (layers 32..39) projections, hyper_connection_mixer, lm_head.weight (rank-128 delta + 9-class linear context gate folded into lm_head.weight), and MTP speculative head weights (mtp.*).
