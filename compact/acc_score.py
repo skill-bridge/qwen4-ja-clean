@@ -43,7 +43,8 @@ def pick_number(text: str, markers: list[str]):
 
 
 def pick_letter(text: str):
-    m = re.search(r"[ABCD]", text)
+    # 単独の記号だけを答えとして拾う（"Based on ..." の B のような英単語の頭文字を答えにしない）
+    m = re.search(r"(?<![A-Za-z])[ABCD](?![A-Za-z])", text)
     return m.group(0) if m else None
 
 

@@ -20,8 +20,13 @@ from pathlib import Path
 from datasets import load_dataset
 
 
-def take_wiki(lang: str, n: int, seed: int, min_chars: int, max_chars: int):
+def take_wiki(lang: str, n: int, seed: int, min_chars: int, max_chars: int, offset: int = 0):
+    if n <= 0:
+        return []
     ds = load_dataset("wikimedia/wikipedia", f"20231101.{lang}", split="train", streaming=True)
+    # offset で記事の並びの先頭を読み飛ばすと、前に作った文章集と重ならない記事から取れる
+    if offset:
+        ds = ds.skip(offset)
     ds = ds.shuffle(seed=seed, buffer_size=50000)
     out = []
     for r in ds:
@@ -42,20 +47,21 @@ def main():
     ap.add_argument("--n-code", type=int, default=3000)
     ap.add_argument("--n-math", type=int, default=3000)
     ap.add_argument("--seed", type=int, default=20261209)
+    ap.add_argument("--wiki-offset", type=int, default=0)
     a = ap.parse_args()
     rng = random.Random(a.seed)
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
     rows = []
 
-    rows += [{"domain": "ja_wiki", "text": t} for t in take_wiki("ja", a.n_ja_wiki, a.seed, 600, 2400)]
+    rows += [{"domain": "ja_wiki", "text": t} for t in take_wiki("ja", a.n_ja_wiki, a.seed, 600, 2400, a.wiki_offset)]
     print("ja_wiki", sum(r["domain"] == "ja_wiki" for r in rows), flush=True)
-    rows += [{"domain": "en_wiki", "text": t} for t in take_wiki("en", a.n_en_wiki, a.seed, 1200, 4500)]
+    rows += [{"domain": "en_wiki", "text": t} for t in take_wiki("en", a.n_en_wiki, a.seed, 1200, 4500, a.wiki_offset)]
     print("en_wiki", sum(r["domain"] == "en_wiki" for r in rows), flush=True)
 
     code = load_dataset("codeparrot/codeparrot-clean-valid", split="train", streaming=True).shuffle(seed=a.seed, buffer_size=20000)
     n = 0
-    for r in code:
+    for r in (code if a.n_code > 0 else []):
         c = r["content"]
         if 800 <= len(c) <= 12000:
             rows.append({"domain": "code", "text": c[:4500]})

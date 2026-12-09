@@ -10,7 +10,9 @@ cd "$QJ"
 py=$HOME/venv/bin/python
 K=${K:-192}
 TAG=${TAG:-v2}
-RAW=$HOME/models/qwen4-28b-$TAG-raw
+# SLIM_FROM を渡すと、r2 から組み直さず、前の版（例: 第2版）を土台にして続けて学習する（土台は消さない）
+RAW=${SLIM_FROM:-$HOME/models/qwen4-28b-$TAG-raw}
+TEACHER_CACHES=${TEACHER_CACHES:-$HOME/work/compact_teacher_cache,$HOME/work/compact_teacher_cache_text}
 OUTM=$HOME/models/Qwen4-28B-A3B-ja-clean-$TAG
 TRAIN=$HOME/work/compact_train_28b_$TAG
 DIAG=$HOME/work/compact_diag_v2
@@ -39,21 +41,23 @@ if [ ! -s "$TEXT_CACHE/meta.json" ]; then
 fi
 
 echo "[$(date -Is)] === 3. BUILD $K-EXPERT CHECKPOINT (EXACT LAZY PLE) ==="
-rm -rf "$RAW"
-"$py" -u compact/build_slim.py \
-  --base ~/models/qwen4-ja-clean-r2 \
-  --saliency "$DIAG/keep_K$K.pt" \
-  --tok ~/work/qj/tokc \
-  --num-experts "$K" \
-  --keep-ple \
-  --out "$RAW"
+if [ -z "${SLIM_FROM:-}" ]; then
+  rm -rf "$RAW"
+  "$py" -u compact/build_slim.py \
+    --base ~/models/qwen4-ja-clean-r2 \
+    --saliency "$DIAG/keep_K$K.pt" \
+    --tok ~/work/qj/tokc \
+    --num-experts "$K" \
+    --keep-ple \
+    --out "$RAW"
+fi
 
 echo "[$(date -Is)] === 4. DISTILL ALL 40 LAYERS (ATTENTION + SHARED EXPERT LoRA, ALL ROUTERS, EXIT, MTP) ON CHAT + TEXT ==="
 rm -rf "$TRAIN"
 "$py" -u compact/train_compact.py \
   --slim-model "$RAW" \
   --tok ~/work/qj/tokc \
-  --teacher-cache "$HOME/work/compact_teacher_cache,$TEXT_CACHE" \
+  --teacher-cache "$TEACHER_CACHES" \
   --early-layers "$(seq -s, 0 31)" \
   --exit-layers "$(seq -s, 32 39)" \
   --router-start-layer 0 \
@@ -62,13 +66,14 @@ rm -rf "$TRAIN"
   --min-lr 1e-5 \
   --qat-prob 0.5 \
   --qat-bits 4 \
+  ${EXTRA_TRAIN_ARGS:-} \
   --out "$TRAIN"
 
 echo "[$(date -Is)] === 5. MERGE ==="
 rm -rf "$OUTM"
 "$py" -u compact/merge_compact.py --slim-base "$RAW" --adapter "$TRAIN/adapter_compact.pt" --out "$OUTM"
 cp compact/NOTICE.28b "$OUTM/NOTICE"
-rm -rf "$RAW"
+[ -n "${SLIM_FROM:-}" ] || rm -rf "$RAW"
 
 echo "[$(date -Is)] === 6. EVALUATE IN VLLM (PFGEN-BENCH 30 TRIALS + ACCURACY SUITE + MIXING) ==="
 bash "$QJ/compact/eval_vllm_model.sh" "$(basename "$OUTM")"

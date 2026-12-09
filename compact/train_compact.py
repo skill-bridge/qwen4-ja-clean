@@ -22,6 +22,7 @@ import torch.nn as nn
 import torch.nn.functional as F
 from torch.utils.checkpoint import checkpoint
 from transformers import AutoTokenizer, Qwen4MoeForConditionalGeneration
+from transformers.integrations.moe import _grouped_linear, _unsort, _weighted_sum
 from transformers.models.qwen4_moe.modeling_qwen4_moe import create_compression_mask
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -115,6 +116,9 @@ def main():
         default="q_proj,k_proj,v_proj,o_proj,in_proj_z,out_proj,gate_proj,up_proj,down_proj,key_proj,value_proj",
     )
     ap.add_argument("--rank", type=int, default=32)
+    # 残した専門家そのものへの低ランク補正（0 で無効）。削った専門家の知識を、残した専門家の重みへ直接移すために使う。
+    ap.add_argument("--expert-lora-rank", type=int, default=0)
+    ap.add_argument("--expert-lora-layers", default="", help="カンマ区切りの層番号。空なら全層")
     ap.add_argument("--head-rank", type=int, default=128)
     ap.add_argument("--train-routers", action="store_true", default=True)
     ap.add_argument("--router-start-layer", type=int, default=0)
@@ -164,6 +168,50 @@ def main():
     loras: dict[str, QATLoRA] = {}
     for li in train_layers:
         attach_loras(layers[li], f"model.language_model.layers.{li}", targets, a.rank, a.qat_bits, loras)
+
+    # 専門家ごとの低ランク補正: W_eff[e] = W[e] + B[e] @ A[e]（gate_up_proj [E, 2I, H]・down_proj [E, H, I]）。
+    # 推論時は merge_compact.py が W へ足し込むので計算量は増えない。4bit 擬似量子化（STE）は他の補正と同じ確率で掛ける。
+    elora: dict[int, dict] = {}
+    if a.expert_lora_rank > 0:
+        el_layers = [int(x) for x in a.expert_lora_layers.split(",") if x.strip()] or list(range(len(layers)))
+        r = a.expert_lora_rank
+        for li in el_layers:
+            e = layers[li].mlp.experts
+            E, I2, H_ = e.gate_up_proj.shape
+            I = e.down_proj.shape[2]
+            P = {
+                "A_gu": nn.Parameter(torch.randn(E, r, H_, device="cuda") / math.sqrt(H_)),
+                "B_gu": nn.Parameter(torch.zeros(E, I2, r, device="cuda")),
+                "A_d": nn.Parameter(torch.randn(E, r, I, device="cuda") / math.sqrt(I)),
+                "B_d": nn.Parameter(torch.zeros(E, H_, r, device="cuda")),
+                "qat": False,
+            }
+            elora[li] = P
+
+            def make_fwd(e=e, P=P):
+                def fwd(hidden_states, top_k_index, top_k_weights):
+                    dt = e.gate_up_proj.dtype
+                    w_gu = e.gate_up_proj + torch.bmm(P["B_gu"].to(dt), P["A_gu"].to(dt))
+                    w_d = e.down_proj + torch.bmm(P["B_d"].to(dt), P["A_d"].to(dt))
+                    if P["qat"] and a.qat_bits > 0:
+                        w_gu = fake_quant_ste(w_gu, bits=a.qat_bits, group_size=32)
+                        w_d = fake_quant_ste(w_d, bits=a.qat_bits, group_size=32)
+                    k = top_k_index.size(-1)
+                    n = hidden_states.size(0)
+                    hd = hidden_states.size(-1)
+                    sw = top_k_weights.reshape(-1)
+                    eids, perm = torch.sort(top_k_index.reshape(-1))
+                    x = hidden_states[perm // k]
+                    cnt = torch.histc(eids.int(), bins=e.num_experts, min=0, max=e.num_experts - 1)
+                    off = torch.cumsum(cnt, dim=0, dtype=torch.int32)
+                    y = _grouped_linear(x, w_gu, off, is_transposed=e.is_transposed)
+                    y = e._apply_gate(y)
+                    y = _grouped_linear(y, w_d, off, is_transposed=e.is_transposed)
+                    y = _unsort(y, perm)
+                    return _weighted_sum(y.view(n, k, hd), sw.view(n, k)).to(hidden_states.dtype)
+                return fwd
+
+            e.forward = make_fwd()
 
     # ルータ再較正（router_layer_ids の mlp.gate.weight を FP32 で微調整）
     router_params = []
@@ -280,6 +328,7 @@ def main():
         mtp_params.extend([p for lo in mtp_loras.values() for p in (lo.A, lo.B)])
 
     lora_params = [p for lo in loras.values() for p in (lo.A, lo.B)] + [hA, hB]
+    lora_params += [P[k] for P in elora.values() for k in ("A_gu", "B_gu", "A_d", "B_d")]
     param_groups = [
         {"params": lora_params, "lr": a.lr, "base_lr": a.lr, "weight_decay": 0.0},
         {"params": [gate_raw], "lr": a.lr, "base_lr": a.lr, "weight_decay": 1e-2},
@@ -295,7 +344,7 @@ def main():
 
     all_params = [p for g in param_groups for p in g["params"]]
     print(
-        f"Trunk LoRAs={len(loras)} (L0={L0}), routers={len(router_params)}, MTP LoRAs={len(mtp_loras)}, "
+        f"Trunk LoRAs={len(loras)} (L0={L0}), expert LoRA layers={len(elora)}, routers={len(router_params)}, MTP LoRAs={len(mtp_loras)}, "
         f"trainable_params={sum(p.numel() for p in all_params):,}",
         flush=True,
     )
@@ -324,6 +373,8 @@ def main():
             lo.qat_on = flag
         for lo in mtp_loras.values():
             lo.qat_on = flag
+        for P in elora.values():
+            P["qat"] = flag
 
     log = open(out / "train.log", "a", encoding="utf-8")
     step = 0
@@ -498,13 +549,19 @@ def main():
             update_lr(step)
 
         set_qat(False)
-        save_adapter(out, loras, router_lids, router_params, hA, hB, gate_raw, g_idx, mixer if a.train_mixer else None, mtp, mtp_loras, ep=ep)
+        save_adapter(out, loras, router_lids, router_params, hA, hB, gate_raw, g_idx, mixer if a.train_mixer else None, mtp, mtp_loras, ep=ep, elora=elora)
 
     print("Training completed!", flush=True)
 
 
-def save_adapter(out: Path, loras, router_lids, router_params, hA, hB, gate_raw, g_idx, mixer, mtp, mtp_loras, ep=None):
+def save_adapter(out: Path, loras, router_lids, router_params, hA, hB, gate_raw, g_idx, mixer, mtp, mtp_loras, ep=None, elora=None):
     sd = {}
+    for li, P in (elora or {}).items():
+        stem = f"model.language_model.layers.{li}.mlp.experts"
+        sd[f"{stem}.gate_up_proj.elora_A"] = P["A_gu"].detach().to(torch.bfloat16).cpu()
+        sd[f"{stem}.gate_up_proj.elora_B"] = P["B_gu"].detach().to(torch.bfloat16).cpu()
+        sd[f"{stem}.down_proj.elora_A"] = P["A_d"].detach().to(torch.bfloat16).cpu()
+        sd[f"{stem}.down_proj.elora_B"] = P["B_d"].detach().to(torch.bfloat16).cpu()
     for k, lo in loras.items():
         sd[k + ".lora_A"] = lo.A.detach().cpu()
         sd[k + ".lora_B"] = lo.B.detach().cpu()

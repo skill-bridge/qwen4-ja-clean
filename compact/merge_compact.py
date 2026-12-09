@@ -32,7 +32,16 @@ def main():
 
     adds = {}
     replaces = {}
+    # 専門家ごとの補正（train_compact.py --expert-lora-rank）は全層を一度に展開すると数十 GB になるため、
+    # 該当する重みを書き出す時点で 1 つずつ B @ A を計算する
+    lazy_adds = {}
     for k, val in sd.items():
+        if k.endswith(".elora_A"):
+            stem = k[: -len(".elora_A")]
+            lazy_adds[stem] = (val, sd[stem + ".elora_B"])
+            continue
+        if k.endswith(".elora_B"):
+            continue
         if k.startswith("replace::"):
             tname = k[len("replace::") :]
             replaces[tname] = val
@@ -48,7 +57,7 @@ def main():
             g_idx = sd["lm_head.class_gate_idx"].long()
             adds["lm_head.weight"] = adds.get("lm_head.weight", 0) + G[g_idx]
 
-    touched_names = set(adds.keys()) | set(replaces.keys())
+    touched_names = set(adds.keys()) | set(replaces.keys()) | set(lazy_adds.keys())
     by_shard = defaultdict(list)
     for name in sorted(touched_names):
         if name not in wm:
@@ -70,6 +79,9 @@ def main():
                 w = replaces[name].float() if name in replaces else tensors[name].float()
                 if name in adds:
                     w = w + adds[name]
+                if name in lazy_adds:
+                    A, B = lazy_adds[name]
+                    w = w + torch.bmm(B.float(), A.float())
                 tensors[name] = w.to(orig_dt).contiguous()
             save_file(tensors, str(dst), metadata={"format": "pt"})
             print(f"merged shard {fn}: {len(by_shard[fn])} tensors updated", flush=True)

@@ -30,7 +30,8 @@ def main():
     ap.add_argument("--classes", default="/home/ubuntu/work/qj/p1/token_class.json")
     ap.add_argument("--corpus", default="/home/ubuntu/work/calib/corpus.jsonl")
     ap.add_argument("--n", default="ja_wiki=6000,en_wiki=2000,code=1000,math=1500")
-    ap.add_argument("--skip-per-domain", type=int, default=1000)
+    ap.add_argument("--skip-per-domain", default="1000",
+                    help="各分野の先頭から読み飛ばす本数。数 1 つで全分野共通、または ja_wiki=8000,en_wiki=3500 の形で分野ごと")
     ap.add_argument("--min-tokens", type=int, default=200)
     ap.add_argument("--max-len", type=int, default=1024)
     ap.add_argument("--topk", type=int, default=128)
@@ -41,6 +42,10 @@ def main():
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
     want = {k: int(v) for k, v in (x.split("=") for x in a.n.split(","))}
+    if "=" in a.skip_per_domain:
+        skip = {k: int(v) for k, v in (x.split("=") for x in a.skip_per_domain.split(","))}
+    else:
+        skip = {d: int(a.skip_per_domain) for d in want}
     tok = AutoTokenizer.from_pretrained(a.tok)
 
     seen = {d: 0 for d in want}
@@ -51,7 +56,7 @@ def main():
         if d not in want:
             continue
         seen[d] += 1
-        if seen[d] <= a.skip_per_domain or sum(1 for x in picked if x[0] == d) >= want[d]:
+        if seen[d] <= skip.get(d, 0) or sum(1 for x in picked if x[0] == d) >= want[d]:
             continue
         ids = tok.encode(r["text"], add_special_tokens=False)[: a.max_len]
         if len(ids) >= a.min_tokens:

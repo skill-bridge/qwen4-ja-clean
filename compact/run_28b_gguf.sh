@@ -5,8 +5,11 @@
 set -euo pipefail
 py=~/venv/bin/python
 QJ=~/work/qj
-GGUF_DIR=~/models/Qwen4-28B-A3B-ja-clean-GGUF
-BF16_GGUF=~/work/Qwen4-28B-A3B-ja-clean-BF16.gguf
+# 作り直した版を、公開中の版の GGUF を消さずに別の置き場で作れるよう、元のモデルと置き場を環境変数で差し替えられる
+# （ファイル名は公開名の Qwen4-28B-A3B-ja-clean-* のまま）
+SRC_MODEL=${SRC_MODEL:-$HOME/models/Qwen4-28B-A3B-ja-clean}
+GGUF_DIR=${GGUF_DIR:-$HOME/models/Qwen4-28B-A3B-ja-clean-GGUF}
+BF16_GGUF=${BF16_GGUF:-$HOME/work/Qwen4-28B-A3B-ja-clean-BF16.gguf}
 IMAT_FILE=$GGUF_DIR/Qwen4-28B-A3B-ja-clean-imatrix.gguf
 IQ3_GGUF=$GGUF_DIR/Qwen4-28B-A3B-ja-clean-IQ3_M.gguf
 IQ4_GGUF=$GGUF_DIR/Qwen4-28B-A3B-ja-clean-IQ4_XS.gguf
@@ -17,12 +20,12 @@ docker rm -f vllm >/dev/null 2>&1 || true
 
 echo "[$(date -Is)] === 6. BUILD SINGLE-FILE GGUF + JAPANESE IMATRIX + QUANTIZE (IQ3_M / IQ4_XS / Q4_K_M) ==="
 mkdir -p "$GGUF_DIR"
-cp ~/models/Qwen4-28B-A3B-ja-clean/LICENSE "$GGUF_DIR/LICENSE"
+cp "$SRC_MODEL/LICENSE" "$GGUF_DIR/LICENSE"
 cp "$QJ/compact/NOTICE.28b" "$GGUF_DIR/NOTICE"
 
 # 変換済みの BF16 GGUF があれば作り直さない（途中で止まったときに約 7 分の変換をやり直さないため）
 if [ ! -s "$BF16_GGUF" ]; then
-  "$py" ~/llama.cpp/convert_hf_to_gguf.py --outtype bf16 --outfile "$BF16_GGUF" ~/models/Qwen4-28B-A3B-ja-clean
+  "$py" ~/llama.cpp/convert_hf_to_gguf.py --outtype bf16 --outfile "$BF16_GGUF" "$SRC_MODEL"
 fi
 
 if [ ! -s "$IMAT_FILE" ]; then
@@ -33,9 +36,10 @@ fi
 for pair in "IQ3_M:$IQ3_GGUF" "IQ4_XS:$IQ4_GGUF" "Q4_K_M:$Q4KM_GGUF"; do
   # 第 1 層の単語連想表（per_layer_token_embd、行の長さ 128）は q6_K の区切り（256）で割り切れず量子化が止まるため、
   # 区切り 32 の q8_0 にする。この表は推論時に必要な行だけを読み出し GPU には載らないので、精度を優先する。
+  # 第 1 層の短い畳み込み（ple_conv1d、幅 4）は重要度の記録の大きさが重みと合わず止まるため、重要度を使わず f16 のまま残す。
   [ -s "${pair#*:}" ] && continue
   ~/llama.cpp/build/bin/llama-quantize --imatrix "$IMAT_FILE" --output-tensor-type q8_0 --token-embedding-type q6_k \
-    --tensor-type per_layer_token_embd=q8_0 \
+    --tensor-type per_layer_token_embd=q8_0 --exclude-weights ple_conv1d \
     "$BF16_GGUF" "${pair#*:}" "${pair%%:*}" 16
 done
 ls -lh "$GGUF_DIR"
@@ -51,7 +55,7 @@ wait_health() {
 }
 
 echo "[$(date -Is)] === 7. MEASURE GPU VRAM (-ngl 99, ctx=16384, np=1) & BENCHMARK IQ4_XS ==="
-VRAM_OUT=~/work/vram_28b_gguf_measured.txt
+VRAM_OUT=${VRAM_OUT:-$HOME/work/vram_28b_gguf_measured.txt}
 : > "$VRAM_OUT"
 for pair in "IQ3_M:$IQ3_GGUF" "IQ4_XS:$IQ4_GGUF" "Q4_K_M:$Q4KM_GGUF"; do
   qtag="${pair%%:*}"
@@ -78,7 +82,7 @@ cat "$VRAM_OUT"
   > "$HOME/work/llama_server_bench_28b_iq4.log" 2>&1 &
 SRV_PID=$!
 wait_health
-LBL=Qwen4-28B-A3B-ja-clean-GGUF-IQ4_XS
+LBL=${LBL_PREFIX:-Qwen4-28B-A3B-ja-clean}-GGUF-IQ4_XS
 mkdir -p "$QJ/results/$LBL"
 for cfg in official_nothink_pp15 official_nothink_pp0; do
   "$py" "$QJ/runner/run_gen.py" --prompts "$QJ/p3/dev_prompts.jsonl" --model-label "$LBL" --config "$cfg" --concurrency 16 \
