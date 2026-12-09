@@ -48,6 +48,11 @@ def main():
     ap.add_argument("--ks", default="192")
     ap.add_argument("--max-len", type=int, default=1024)
     ap.add_argument("--out", default="/home/ubuntu/work/compact_diag_v2")
+    # 既に測った分野別の重要度を読み直し、分野の重みを変えた残し方だけを比べる（重要度の収集を省く）
+    ap.add_argument("--reuse-saliency", default="")
+    # 「名前=分野:重み,分野:重み;名前=...」。分野ごとに正規化した重要度を重み付きで足し、上位 K 個を残す
+    ap.add_argument("--blends", default="")
+    ap.add_argument("--ablation-out", default="ablation.json")
     a = ap.parse_args()
 
     out_dir = Path(a.out)
@@ -166,6 +171,11 @@ def main():
 
     # 1. 分野別の重要度
     t0 = time.time()
+    if a.reuse_saliency:
+        prev = torch.load(a.reuse_saliency, map_location="cuda")
+        for d in domains:
+            reap[d] = prev["reap"][d].to("cuda")
+        cal = []
     state["collect"] = True
     with torch.no_grad():
         for i, (ids, P, d) in enumerate(cal):
@@ -208,18 +218,26 @@ def main():
             m[bi, list(kept)] = True
         return m
 
-    old = torch.load(a.old_saliency, map_location="cuda")
     cands = {}
     for K in [int(x) for x in a.ks.split(",")]:
-        cands[f"old_K{K}"] = topk_mask(old["combined"].to("cuda").float(), K)
         cands[f"equal_K{K}"] = topk_mask(stack.mean(0), K)
+        if a.blends:
+            for spec in a.blends.split(";"):
+                name, ws = spec.split("=", 1)
+                w = {k: float(v) for k, v in (x.split(":") for x in ws.split(","))}
+                score = sum(w.get(d, 0.0) * norm[d] for d in domains)
+                cands[f"{name}_K{K}"] = topk_mask(score, K)
+            continue
+        old = torch.load(a.old_saliency, map_location="cuda")
+        cands[f"old_K{K}"] = topk_mask(old["combined"].to("cuda").float(), K)
         cands[f"max_K{K}"] = topk_mask(stack.max(0).values, K)
         cands[f"roundrobin_K{K}"] = roundrobin(K)
     retained = {
         name: {d: round(float((norm[d] * m).sum(-1).mean()), 4) for d in domains} for name, m in cands.items()
     }
     torch.save({"domains": domains, "reap": {d: reap[d].cpu() for d in domains},
-                "keep": {n: m.cpu() for n, m in cands.items()}, "retained": retained}, out_dir / "saliency_domains.pt")
+                "keep": {n: m.cpu() for n, m in cands.items()}, "retained": retained},
+               out_dir / ("saliency_blends.pt" if a.blends else "saliency_domains.pt"))
     print("retained REAP mass", json.dumps(retained, ensure_ascii=False), flush=True)
 
     # 2. 学習なしでの分野別のずれ
@@ -260,7 +278,7 @@ def main():
                       "nll": round(r["nll"] / max(1, r["tok"]), 4)}
         per["mean_kl"] = round(sum(per[d]["kl"] for d in domains) / len(domains), 4)
         report["candidates"][n] = per
-    (out_dir / "ablation.json").write_text(json.dumps(report, ensure_ascii=False, indent=1))
+    (out_dir / a.ablation_out).write_text(json.dumps(report, ensure_ascii=False, indent=1))
     for n, per in sorted(report["candidates"].items(), key=lambda x: x[1]["mean_kl"]):
         print(n, "mean_kl", per["mean_kl"], {d: per[d]["kl"] for d in domains}, flush=True)
 

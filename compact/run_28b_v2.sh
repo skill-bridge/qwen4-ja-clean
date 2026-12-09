@@ -17,22 +17,30 @@ OUTM=$HOME/models/Qwen4-28B-A3B-ja-clean-$TAG
 TRAIN=$HOME/work/compact_train_28b_$TAG
 DIAG=$HOME/work/compact_diag_v2
 TEXT_CACHE=$HOME/work/compact_teacher_cache_text
+# PICK を渡すと、学習前のずれの比較で選んだ残し方の候補（例: saliency_domains.py --blends の jaB_K192）をそのまま使う
+SAL_FILE=${SAL_FILE:-$DIAG/saliency_domains.pt}
+PICK=${PICK:-}
+KEEP_FILE=$DIAG/keep_K${K}_$TAG.pt
 
 while pgrep -f "compact/saliency_domains[.]py" >/dev/null; do sleep 30; done
 [ -s "$DIAG/ablation.json" ] || { echo "SALIENCY_NOT_DONE"; exit 1; }
 
 echo "[$(date -Is)] === 1. PICK EXPERT SET (K=$K, lowest mean KL before training) ==="
-"$py" - "$DIAG" "$K" <<'PY'
+"$py" - "$DIAG" "$K" "$SAL_FILE" "$PICK" "$KEEP_FILE" <<'PY'
 import json, sys, torch
-d, K = sys.argv[1], int(sys.argv[2])
-rep = json.load(open(f"{d}/ablation.json"))["candidates"]
-names = [n for n in rep if n.endswith(f"_K{K}") and not n.startswith("old_")]
-best = min(names, key=lambda n: rep[n]["mean_kl"])
-print("candidates", {n: rep[n]["mean_kl"] for n in rep if n.endswith(f"_K{K}")}, "-> pick", best, flush=True)
-sal = torch.load(f"{d}/saliency_domains.pt")
+d, K, sal_file, pick, keep_file = sys.argv[1], int(sys.argv[2]), sys.argv[3], sys.argv[4], sys.argv[5]
+if pick:
+    best = pick
+else:
+    rep = json.load(open(f"{d}/ablation.json"))["candidates"]
+    names = [n for n in rep if n.endswith(f"_K{K}") and not n.startswith("old_")]
+    best = min(names, key=lambda n: rep[n]["mean_kl"])
+    print("candidates", {n: rep[n]["mean_kl"] for n in rep if n.endswith(f"_K{K}")}, flush=True)
+print("-> pick", best, flush=True)
+sal = torch.load(sal_file)
 m = sal["keep"][best]
 keep = {bi: torch.nonzero(m[bi]).flatten().tolist() for bi in range(m.size(0))}
-torch.save({"keep_by_k": {K: keep}, "picked": best}, f"{d}/keep_K{K}.pt")
+torch.save({"keep_by_k": {K: keep}, "picked": best}, keep_file)
 PY
 
 echo "[$(date -Is)] === 2. CACHE R2 TEACHER ON WIKIPEDIA / CODE / MATH TEXT ==="
@@ -45,7 +53,7 @@ if [ -z "${SLIM_FROM:-}" ]; then
   rm -rf "$RAW"
   "$py" -u compact/build_slim.py \
     --base ~/models/qwen4-ja-clean-r2 \
-    --saliency "$DIAG/keep_K$K.pt" \
+    --saliency "$KEEP_FILE" \
     --tok ~/work/qj/tokc \
     --num-experts "$K" \
     --keep-ple \
