@@ -6,19 +6,26 @@
 
 ## 公開済みモデル重み（Hugging Face）
 
-用途に応じて2つの構成を Apache-2.0 で公開しています。
+用途と GPU メモリに応じて 4 つの構成を Apache-2.0 で公開しています。
 
-1. **[`satost112/Qwen4-35B-A3B-ja-clean`](https://huggingface.co/satost112/Qwen4-35B-A3B-ja-clean)**（第2版・重み単体版）
+1. **[`satost112/Qwen4-35B-A3B-ja-clean`](https://huggingface.co/satost112/Qwen4-35B-A3B-ja-clean)**（35B 第2版・重み単体版）
    - 推論エンジンへのプラグイン追加なしで `Qwen/Qwen4-35B-A3B` とそのまま差し替えて使える標準モデル。
    - [`pfgen-bench`](https://github.com/pfnet-research/pfgen-bench)（50問×30試行）: **0.7613**（元モデル 0.7285）
    - 日本語300問の簡体字混入率: **1.7%（5/300）**（`presence_penalty=0` では **0.3%［1/300］**）
    - 翻訳・外国語出力課題: **27問中27問すべて**で指定言語出力を維持
-2. **[`satost112/Qwen4-35B-A3B-ja-clean-guarded`](https://huggingface.co/satost112/Qwen4-35B-A3B-ja-clean-guarded)**（第3版＋推論時ガード同梱版）
+2. **[`satost112/Qwen4-35B-A3B-ja-clean-guarded`](https://huggingface.co/satost112/Qwen4-35B-A3B-ja-clean-guarded)**（35B 第3版＋推論時ガード同梱版）
    - 第3版の重みと `guard/`（vLLM V2 / Hugging Face Transformers 両対応の軽量ガード）を併用し、文字混入をさらに厳格に抑える構成。
    - `pfgen-bench`（50問×30試行）: **0.7584**
    - 日本語300問の簡体字混入率: **0.7%（2/300）**（`presence_penalty=0` では **0.3%［1/300］**、思考あり `low` でも **1.0%［3/300］**）
    - 和文直後の空白なし英小文字連結（`インtranet` 型）: 全3条件（延べ900問）で **0.0%（0/300）**、途中終了・空欄 **0件**
    - 生成速度: NVIDIA H200 1基＋MTP（3トークン投機的デコード）併用で毎秒約 **2,835〜3,001 トークン**
+3. **[`satost112/Qwen4-28B-A3B-ja-clean`](https://huggingface.co/satost112/Qwen4-28B-A3B-ja-clean)**（28B 小型版・各層 192 専門家）
+   - 7 分野均等正規化の REAP により各層の専門家を 256 → 192 個へ圧縮し（GPU 常駐本体 約276億・活性30億パラメータ、第1層の単語連想表 PLE は無改変保持）、全 40 層・出力結合層を再整合した小型版。
+   - 日本語300問の簡体字混入率: **0.0%（0/300）**（`presence_penalty=0` で **0.3%［1/300］**、思考あり `low` で **0.7%［2/300］**、外国語課題保持 **27/27**）
+   - `pfgen-bench`（50問×30試行）: **0.7049**、`JMMLU` **67.40%**、`MMLU` **73.15%**、`GSM8K` **96.21%**、`MGSM-ja` **85.20%**、`HumanEval` **90.24%**、`IFEval` **79.85%**
+4. **[`satost112/Qwen4-28B-A3B-ja-clean-GGUF`](https://huggingface.co/satost112/Qwen4-28B-A3B-ja-clean-GGUF)**（16GB GPU 対応・日本語 `imatrix` 較正済み単一ファイル GGUF 版）
+   - `IQ3_M`（22.89GiB・16k 文脈での実測 GPU メモリ **12.62GiB**）、`IQ4_XS`（25.24GiB・実測 **14.91GiB**）、`Q4_K_M`（26.99GiB・実測 **16.59GiB**）の 3 種を公開。
+   - 16GB の単一 GPU に全 41 層常駐で動作し、`IQ4_XS` で `pfgen-bench` **0.6997**・簡体字混入 **0.0%（0/300）** を維持。
 
 ## 同一条件での比較評価（2026年12月6日〜7日測定）
 
@@ -38,6 +45,7 @@
 ## ディレクトリ構成
 
 - `p3/`: 出口層（`lm_head`）＋後段6層（第34〜39層）注意射影の選択的蒸留学習（`train_exit.py`）、混入スパン抽出（`prep_events.py`）、純中国語漢字トークン対数オッズ算出（`build_zh_penalties.py`）、重み統合（`merge_export.py`）、評価サマリ（`evaluation/summary.md`）、開発用360問（`dev_prompts.jsonl`）
+- `compact/`: 28B 小型版（各層 192 専門家・PLE 無改変保持）の 7 分野均等正規化 REAP 選定（`saliency_domains.py`）、知識回復蒸留（`train_compact.py`・`merge_compact.py`）、日本語 `imatrix` 較正 GGUF 生成・16GB GPU 実メモリ計測（`run_28b_gguf.sh`）、6 種精度評価（`acc_build.py`・`acc_score.py`）および公開スクリプト（`publish_hf.py`）
 - `guard/`: vLLM V2 GPU Model Runner 用ガード（`vllm_ja_guard.py`）、Hugging Face Transformers 用ガード（`hf_ja_guard.py`）、トークン文字種メタデータ生成（`build_guard_meta.py`・`guard_meta.json`）
 - `bench/`・`scorer/`・`runner/`: ベンチマーク構築スクリプト、文字種混入採点器（`charmix.py`）、vLLM 起動・評価実行スクリプト
 

@@ -55,6 +55,7 @@ def main():
             if not (d / req).is_file():
                 raise SystemExit(f"Missing required attribution file {d / req}")
 
+    os.environ["HF_XET_HIGH_PERFORMANCE"] = "1"
     os.environ["HF_HUB_ENABLE_HF_TRANSFER"] = "1"
     api = HfApi(token=token)
     user = api.whoami().get("name")

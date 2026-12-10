@@ -22,20 +22,28 @@ import pfgen  # noqa: E402
 
 
 def generate(client, task, params, stop):
-    try:
-        r = client.chat.completions.create(
-            model="m",
-            messages=[{"role": "system", "content": task["system_prompt"]}, {"role": "user", "content": task["user_prompt"]}],
-            temperature=params["temperature"],
-            top_p=params["top_p"],
-            stop=stop,
-            extra_body={"reasoning_effort": "none", "chat_template_kwargs": {"reasoning_effort": "none", "enable_thinking": False}},
-            **({"max_tokens": params["max_tokens"]} if "max_tokens" in params else {}),
-        )
-        return (r.choices[0].message.content or "").removeprefix("A:").strip()
-    except openai.OpenAIError as e:
-        print(f"API Error: {e}", file=sys.stderr)
-        return None
+    for attempt in range(4):
+        cur_stop = [("\n" + s if (attempt >= 1 and s == "Q:") else s) for s in stop]
+        try:
+            r = client.chat.completions.create(
+                model="m",
+                messages=[{"role": "system", "content": task["system_prompt"]}, {"role": "user", "content": task["user_prompt"]}],
+                temperature=params["temperature"],
+                top_p=params["top_p"],
+                stop=cur_stop,
+                extra_body={"reasoning_effort": "none", "chat_template_kwargs": {"reasoning_effort": "off", "enable_thinking": False}},
+                **({"max_tokens": params["max_tokens"]} if "max_tokens" in params else {}),
+            )
+            raw = (r.choices[0].message.content or "").strip()
+            if "A:" in raw:
+                raw = raw.split("A:", 1)[1].strip()
+            txt = raw.removeprefix("A:").strip()
+            if txt or attempt == 3:
+                return txt
+        except openai.OpenAIError as e:
+            if attempt == 3:
+                print(f"API Error: {e}", file=sys.stderr)
+                return None
 
 
 def callback(tasks, params, workers):

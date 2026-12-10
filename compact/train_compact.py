@@ -123,6 +123,10 @@ def main():
     ap.add_argument("--train-routers", action="store_true", default=True)
     ap.add_argument("--router-start-layer", type=int, default=0)
     ap.add_argument("--train-mixer", action="store_true", default=True)
+    ap.add_argument("--no-train-mixer", action="store_false", dest="train_mixer")
+    ap.add_argument("--freeze-head", action="store_true", default=False)
+    ap.add_argument("--chat-only-head", action="store_true", default=False, help="P==1（非対話の生文章）では lm_head 差分と文字種ゲートを更新せず、対話回答の整合を保護する")
+    ap.add_argument("--max-shards-per-dir", type=int, default=0, help="正なら各教師キャッシュフォルダから読み込む最大シャード数を制限する")
     ap.add_argument("--train-mtp", action="store_true", default=True)
     ap.add_argument("--qat-prob", type=float, default=0.5)
     ap.add_argument("--qat-bits", type=int, default=4)
@@ -327,12 +331,15 @@ def main():
         mtp_gm.forward = mtp_gate_fwd
         mtp_params.extend([p for lo in mtp_loras.values() for p in (lo.A, lo.B)])
 
-    lora_params = [p for lo in loras.values() for p in (lo.A, lo.B)] + [hA, hB]
+    lora_params = [p for lo in loras.values() for p in (lo.A, lo.B)]
+    if not a.freeze_head:
+        lora_params += [hA, hB]
     lora_params += [P[k] for P in elora.values() for k in ("A_gu", "B_gu", "A_d", "B_d")]
     param_groups = [
         {"params": lora_params, "lr": a.lr, "base_lr": a.lr, "weight_decay": 0.0},
-        {"params": [gate_raw], "lr": a.lr, "base_lr": a.lr, "weight_decay": 1e-2},
     ]
+    if not a.freeze_head:
+        param_groups.append({"params": [gate_raw], "lr": a.lr, "base_lr": a.lr, "weight_decay": 1e-2})
     if router_params:
         param_groups.append({"params": router_params, "lr": a.lr * 0.25, "base_lr": a.lr * 0.25, "weight_decay": 0.0})
     if a.train_mixer:
@@ -352,8 +359,18 @@ def main():
 
     # 教材は複数の記録先（会話の記録 cache_teacher.py・知識の文章の記録 cache_teacher_text.py）をカンマ区切りで束ねられる
     cache_dirs = [Path(x) for x in a.teacher_cache.split(",") if x.strip()]
-    shard_files = sorted(p for d in cache_dirs for p in d.glob("teacher_shard_*.pt"))
-    total_seqs = sum(json.loads((d / "meta.json").read_text(encoding="utf-8"))["kept_seqs"] for d in cache_dirs)
+    shard_files = []
+    total_seqs = 0
+    for d in cache_dirs:
+        d_shards = sorted(d.glob("teacher_shard_*.pt"))
+        if a.max_shards_per_dir > 0 and len(d_shards) > a.max_shards_per_dir:
+            d_shards = list(d_shards)
+            rng.shuffle(d_shards)
+            d_shards = sorted(d_shards[: a.max_shards_per_dir])
+            total_seqs += sum(len(torch.load(sp, map_location="cpu")) for sp in d_shards)
+        else:
+            total_seqs += json.loads((d / "meta.json").read_text(encoding="utf-8"))["kept_seqs"]
+        shard_files.extend(d_shards)
     total_steps = max(1, math.ceil(total_seqs * a.epochs / a.accum))
     warmup_steps = max(5, int(total_steps * 0.05))
 
@@ -455,12 +472,20 @@ def main():
                 hd = hm.detach().requires_grad_(True)
                 loss_tot = torch.zeros((), device="cuda")
                 ev_kl = torch.zeros((), device="cuda")
+                use_head_delta = (not a.freeze_head) and not (a.chat_only_head and P <= 1)
+                hA_eff = hA if use_head_delta else hA.detach()
+                hB_eff = hB if use_head_delta else hB.detach()
+                gr_eff = gate_raw if use_head_delta else gate_raw.detach()
                 for c0 in range(0, len(pos), a.chunk):
                     sl = slice(c0, c0 + a.chunk)
                     with torch.autocast("cuda", dtype=torch.bfloat16):
-                        lg = (hd[sl].to(head.dtype) @ head.T).float() + ((hd[sl].float() @ hA.T) @ hB.T)
-                    gate_scores = F.pad(hd[sl].float() @ gate_raw.T, (1, 0))
-                    lg = lg + gate_scores[:, g_idx]
+                        if a.freeze_head:
+                            lg = (hd[sl].to(head.dtype) @ head.T).float()
+                        else:
+                            lg = (hd[sl].to(head.dtype) @ head.T).float() + ((hd[sl].float() @ hA_eff.T) @ hB_eff.T)
+                    if not a.freeze_head:
+                        gate_scores = F.pad(hd[sl].float() @ gr_eff.T, (1, 0))
+                        lg = lg + gate_scores[:, g_idx]
                     kl = sparse_kl_loss(lg, top_idx[sl], top_probs[sl])
                     loss = seq_mult * (kl * w[sl]).sum() / w_total / a.accum
                     loss.backward()
@@ -496,11 +521,15 @@ def main():
                             sl = slice(c0, c0 + a.chunk)
                             sl_t = slice(c0 + 1, c0 + 1 + mtp_hd[sl].size(0))
                             with torch.autocast("cuda", dtype=torch.bfloat16):
-                                mlg = (mtp_hd[sl].to(head.dtype) @ head.T).float() + (
-                                    (mtp_hd[sl].float() @ hA_det.T) @ hB_det.T
-                                )
-                            mg_scores = F.pad(mtp_hd[sl].float() @ gr_det.T, (1, 0))
-                            mlg = mlg + mg_scores[:, g_idx]
+                                if a.freeze_head:
+                                    mlg = (mtp_hd[sl].to(head.dtype) @ head.T).float()
+                                else:
+                                    mlg = (mtp_hd[sl].to(head.dtype) @ head.T).float() + (
+                                        (mtp_hd[sl].float() @ hA_det.T) @ hB_det.T
+                                    )
+                            if not a.freeze_head:
+                                mg_scores = F.pad(mtp_hd[sl].float() @ gr_det.T, (1, 0))
+                                mlg = mlg + mg_scores[:, g_idx]
                             mkl = sparse_kl_loss(mlg, top_idx[sl_t], top_probs[sl_t])
                             mloss = a.mtp_loss_weight * seq_mult * (mkl * w_mtp[sl]).sum() / w_mtp_tot / a.accum
                             mloss.backward()
@@ -549,7 +578,7 @@ def main():
             update_lr(step)
 
         set_qat(False)
-        save_adapter(out, loras, router_lids, router_params, hA, hB, gate_raw, g_idx, mixer if a.train_mixer else None, mtp, mtp_loras, ep=ep, elora=elora)
+        save_adapter(out, loras, router_lids, router_params, None if a.freeze_head else hA, None if a.freeze_head else hB, gate_raw, g_idx, mixer if a.train_mixer else None, mtp, mtp_loras, ep=ep, elora=elora)
 
     print("Training completed!", flush=True)
 
@@ -568,11 +597,12 @@ def save_adapter(out: Path, loras, router_lids, router_params, hA, hB, gate_raw,
         sd[k + ".scale"] = torch.tensor(lo.scale)
     for li, gw in zip(router_lids, router_params):
         sd[f"replace::model.language_model.layers.{li}.mlp.gate.weight"] = gw.detach().to(torch.bfloat16).cpu()
-    sd["lm_head.lora_A"] = hA.detach().cpu()
-    sd["lm_head.lora_B"] = hB.detach().cpu()
-    sd["lm_head.scale"] = torch.tensor(1.0)
-    sd["lm_head.class_gate_G"] = F.pad(gate_raw.detach().cpu(), (0, 0, 1, 0))
-    sd["lm_head.class_gate_idx"] = g_idx.detach().cpu()
+    if hA is not None and hB is not None:
+        sd["lm_head.lora_A"] = hA.detach().cpu()
+        sd["lm_head.lora_B"] = hB.detach().cpu()
+        sd["lm_head.scale"] = torch.tensor(1.0)
+        sd["lm_head.class_gate_G"] = F.pad(gate_raw.detach().cpu(), (0, 0, 1, 0))
+        sd["lm_head.class_gate_idx"] = g_idx.detach().cpu()
     if mixer is not None:
         for k, v in mixer.state_dict().items():
             sd[f"replace::model.language_model.hyper_connection_mixer.{k}"] = v.detach().to(torch.bfloat16).cpu()
