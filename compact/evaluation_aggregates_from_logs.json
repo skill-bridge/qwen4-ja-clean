@@ -105,5 +105,13 @@
     "Qwen4-35B-A3B-ja-clean-IQ3_M.gguf": {"bytes": 28195787392, "vram_mib": 16287},
     "Qwen4-35B-A3B-ja-clean-IQ4_XS.gguf": {"bytes": 31511409280, "vram_mib": 19369},
     "Qwen4-35B-A3B-ja-clean-Q4_K_M.gguf": {"bytes": 34010976896, "vram_mib": 21663}
+  },
+  "expert_orthogonality_probe": {
+    "measured_on": "2026-12-10",
+    "note": "各層 256 専門家のうち削除対象の 64 専門家それぞれについて、残存 192 専門家の中で出力コサイン類似度が最も高い相手（max_tail_cos）の平均値と最大値、および単層再構成 MSE の実測値。",
+    "layer_00": {"max_tail_cos_mean": 0.087, "max_tail_cos_max": 0.207, "reap_mse": 0.03829, "razor_mse": 0.04222, "shared_obc_mse": 0.03858, "routed_obc_mse": 0.44253},
+    "layer_12": {"max_tail_cos_mean": 0.021, "max_tail_cos_max": 0.043, "reap_mse": 0.03923, "razor_mse": 0.03885, "shared_obc_mse": 0.03630, "routed_obc_mse": 0.49223},
+    "layer_24": {"max_tail_cos_mean": 0.021, "max_tail_cos_max": 0.042, "reap_mse": 0.06761, "razor_mse": 0.06759, "shared_obc_mse": 0.06121, "routed_obc_mse": 0.91016},
+    "layer_36": {"max_tail_cos_mean": 0.056, "max_tail_cos_max": 0.173, "reap_mse": 0.00136, "razor_mse": 0.00139, "shared_obc_mse": 0.00132, "routed_obc_mse": 0.01543}
   }
 }
