@@ -23,9 +23,9 @@ tags:
 |---|---|---|---|
 | **本リポジトリ（`Qwen4-35B-A3B-ja-clean`）** | BF16（33 シャード） | データセンター GPU（H100 / H200 等） | 推論エンジン無改造で最高日本語スコア（`pfgen-bench` **0.7613**・簡体字混入 **1.7%**） |
 | **[`Qwen4-35B-A3B-ja-clean-guarded`](https://huggingface.co/satost112/Qwen4-35B-A3B-ja-clean-guarded)** | BF16 ＋ 推論時ガード | データセンター GPU | 推論時ガード併用で `pfgen-bench` **0.7584**・簡体字混入 **0.7%**・英小文字連結 **0.0%** |
-| **[`Qwen4-35B-A3B-ja-clean-GGUF`](https://huggingface.co/satost112/Qwen4-35B-A3B-ja-clean-GGUF)** | 単一ファイル `GGUF` | **24GB GPU 1 枚**（`IQ4_XS` 実測 **18.92GiB** / `Q4_K_M` **21.16GiB**、専用 16GB 機なら `IQ3_M` **15.91GiB**） | 35B フル知識（256 専門家）のまま手元の 24GB GPU / Mac で動作（`IQ4_XS` で `pfgen-bench` **0.7444**・簡体字混入 **0.7%**） |
-| **[`Qwen4-28B-A3B-ja-clean`](https://huggingface.co/satost112/Qwen4-28B-A3B-ja-clean)** | BF16（192 専門家） | 省メモリ vLLM 環境 | 7 分野均等選定による 25% 軽量版（簡体字混入 **0.0%**・`MMLU` **73.15%**・`IFEval` **79.85%**） |
-| **[`Qwen4-28B-A3B-ja-clean-GGUF`](https://huggingface.co/satost112/Qwen4-28B-A3B-ja-clean-GGUF)** | 単一ファイル `GGUF` | **16GB GPU 1 枚**（`IQ3_M` 実測 **12.62GiB** / `IQ4_XS` **14.91GiB**） | 画面出力併用の 16GB GPU PC でも全 41 層常駐で高速動作（`IQ4_XS` で簡体字混入 **0.0%**） |
+| **[`Qwen4-35B-A3B-ja-clean-GGUF`](https://huggingface.co/satost112/Qwen4-35B-A3B-ja-clean-GGUF)** | 単一ファイル `GGUF` | **24GB GPU 1 枚**（H200 実測: `IQ3_M` **15.91GiB** / `IQ4_XS` **18.92GiB** / `Q4_K_M` **21.16GiB**） | 35B フル知識（256 専門家）のまま 24GB GPU / 32GB+ Mac で動作（`IQ4_XS` で `pfgen-bench` **0.7444**・簡体字混入 **0.7%**） |
+| **[`Qwen4-28B-A3B-ja-clean`](https://huggingface.co/satost112/Qwen4-28B-A3B-ja-clean)** | BF16（192 専門家） | 省メモリ vLLM 環境 | 7 分野均等選定による 25% 軽量版（簡体字混入 **0.0%**・`IFEval` **79.85%［35B と同水準］**） |
+| **[`Qwen4-28B-A3B-ja-clean-GGUF`](https://huggingface.co/satost112/Qwen4-28B-A3B-ja-clean-GGUF)** | 単一ファイル `GGUF` | **16GB GPU 1 枚**（H200 実測: `IQ3_M` **12.62GiB** / 専用機向け `IQ4_XS` **14.91GiB**） | 16GB GPU 環境で全 41 層常駐で高速動作（`IQ4_XS` で簡体字混入 **0.0%**） |
 
 - **学習・量子化・評価コード・技術詳細レポート**: **[`skill-bridge/qwen4-ja-clean`（GitHub）](https://github.com/skill-bridge/qwen4-ja-clean)**（[`compact/technical-report.md`](https://github.com/skill-bridge/qwen4-ja-clean/blob/main/compact/technical-report.md)）
 
@@ -59,17 +59,22 @@ tags:
 |---|---:|---:|---:|---:|---:|---:|---:|
 | **`satost112/Qwen4-35B-A3B-ja-clean`（本モデル・重み単体）** | **0.7613** | **5/300（1.7%）** | **1/300（0.3%）** | **7/300（2.3%）** | **6/300（2.0%）** | **6/300（2.0%）** | **27/27** |
 | [`satost112/Qwen4-35B-A3B-ja-clean-guarded`](https://huggingface.co/satost112/Qwen4-35B-A3B-ja-clean-guarded)（第3版＋推論時ガード） | 0.7584 | 2/300（0.7%） | 1/300（0.3%） | 3/300（1.0%） | 0/300（0.0%） | 5/300（1.7%） | 27/27 |
-| **[`satost112/Qwen4-35B-A3B-ja-clean-GGUF`](https://huggingface.co/satost112/Qwen4-35B-A3B-ja-clean-GGUF)（`IQ4_XS`・4bit・18.9GiB VRAM）** | **0.7444** | **2/300（0.7%）** | **2/300（0.7%）** | — | **4/300（1.3%）** | **5/300（1.7%）** | **27/27** |
+| **[`satost112/Qwen4-35B-A3B-ja-clean-GGUF`](https://huggingface.co/satost112/Qwen4-35B-A3B-ja-clean-GGUF)（`IQ4_XS`・4bit・H200 実測 18.9GiB VRAM）** | **0.7444**（※1） | **2/300（0.7%）** | **2/300（0.7%）** | — | **4/300（1.3%）** | **5/300（1.7%）** | **27/27** |
 | 既存の公開派生5モデルの測定範囲 | 0.6380〜0.7471 | 4/300〜63/300（1.3%〜21.0%） | 3/300〜27/300（1.0%〜9.0%） | 6/300〜52/300（2.0%〜17.3%） | 1/300〜69/300（0.3%〜23.0%） | 4/300〜64/300（1.3%〜21.3%） | — |
-| 元のモデル [`Qwen/Qwen4-35B-A3B`](https://huggingface.co/Qwen/Qwen4-35B-A3B) | 0.7285 | 138/300（46.0%） | 113/300（37.7%） | 175/300（58.3%） | 66/300（22.0%） | 141/300（47.0%） | 27/27 |
+| 元のモデル [`Qwen/Qwen4-35B-A3B`](https://huggingface.co/Qwen/Qwen4-35B-A3B) | 0.7285（※2） | 138/300（46.0%） | 113/300（37.7%） | 175/300（58.3%） | 66/300（22.0%） | 141/300（47.0%） | 27/27 |
+
+- ※1: `GGUF IQ4_XS`（`llama-server`）の `pfgen-bench` のみ、先頭 0 文字目の `Q:` 反復で空文字列となった際に `stop=["\nQ:"]` で最大 4 回再取得する実行器で測定しています（他の BF16 各行はすべて vLLM 上での単発取得）。
+- ※2: 元の `Qwen/Qwen4-35B-A3B` の `pfgen-bench` は 2026-12-06〜07 の測定値が `0.7285`、2026-12-09 の再測定値が `0.7320` です。
 
 ### 2. 知識・算数・コード生成・指示追従の 6 試験（思考なし・温度 0・計 23,852 問）
 
-| モデル | `JMMLU`（日本語知識 7,536 問） | `MMLU`（英語知識 14,042 問） | `GSM8K`（英語算数 1,319 問） | `MGSM-ja`（日本語算数 250 問） | `HumanEval`（Python 164 問） | `IFEval`（指示追従 541 問） |
+| モデル | `JMMLU` 素点 / 記号抽出分（7,536 問） | `MMLU` 素点 / 記号抽出分（14,042 問） | `GSM8K`（英語算数 1,319 問） | `MGSM-ja`（日本語算数 250 問） | `HumanEval`（Python 164 問） | `IFEval`（指示追従 541 問） |
 |---|---:|---:|---:|---:|---:|---:|
-| **本モデル（35B・重み単体）** | **72.58%** | **69.63%** | **96.59%** | **86.80%** | **92.07%** | **79.67%** |
-| [`Qwen4-28B-A3B-ja-clean`](https://huggingface.co/satost112/Qwen4-28B-A3B-ja-clean)（28B・192 専門家小型版） | 67.40% | 73.15% | 96.21% | 85.20% | 90.24% | 79.85% |
-| 元の [`Qwen/Qwen4-35B-A3B`](https://huggingface.co/Qwen/Qwen4-35B-A3B) | 73.50% | 67.96% | 96.66% | 88.40% | 94.51% | 80.59% |
+| **本モデル（35B・重み単体）** | **72.58% / 74.47%** | **69.63% / 75.74%** | **96.59%** | **86.80%** | **92.07%** | **79.67%（431/541）** |
+| [`Qwen4-28B-A3B-ja-clean`](https://huggingface.co/satost112/Qwen4-28B-A3B-ja-clean)（28B・192 専門家小型版） | 67.40% / 67.50% | 73.15% / 74.18% | 96.21% | 85.20% | 90.24% | 79.85%（432/541） |
+| 元の [`Qwen/Qwen4-35B-A3B`](https://huggingface.co/Qwen/Qwen4-35B-A3B) | 73.50% / 74.24% | 67.96% / 75.77% | 96.66% | 88.40% | 94.51% | 80.59%（436/541） |
+
+※ `JMMLU`・`MMLU` の「素点」は `max_tokens=16` 上限で先頭 16 トークン以内に単独の `A`〜`D` が出なかった回答（35B 本モデル `MMLU` で 1,132 問・`JMMLU` で 191 問、28B 版 `MMLU` で 195 問・`JMMLU` で 11 問）を不正解とした値です。記号が抽出できた設問での正答率（「記号抽出分」）では、`JMMLU`・`MMLU` の両方とも 35B 本モデルが 28B 版を上回ります。
 
 ---
 

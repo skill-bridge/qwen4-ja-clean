@@ -1,0 +1,109 @@
+{
+  "_note": "一時計算サーバー削除前に生の設問別出力（.jsonl）の回収が失敗したため、実行時の標準出力ログに残っている集計値（正答数・設問数・16トークン上限での記号未抽出件数・混入件数・H200上のVRAM実測値）を転記なしで保存した記録。測定日は 2026-12-06〜2026-12-11。",
+  "accuracy_6tasks_greedy_nothink": {
+    "scoring_note": "JMMLU（7,536問）と MMLU（14,042問）は acc_build.py で max_tokens=16 を設定しており、先頭 16 トークン以内に単独の A/B/C/D が出ない回答（no_letter）は raw_acc では不正解扱いとなる。valid_acc は記号が抽出できた設問（n - no_letter）を分母とした正答率。",
+    "Qwen/Qwen4-35B-A3B": {
+      "measured_on": "2026-12-09",
+      "jmmlu": {"raw_acc": 0.7350, "ok": 5539, "n": 7536, "truncated": 757, "no_letter": 75, "valid_acc": 0.7424},
+      "mmlu": {"raw_acc": 0.6796, "ok": 9543, "n": 14042, "truncated": 3177, "no_letter": 1448, "valid_acc": 0.7577},
+      "gsm8k": {"acc": 0.9666, "ok": 1275, "n": 1319, "truncated": 0},
+      "mgsm_ja": {"acc": 0.8840, "ok": 221, "n": 250, "truncated": 0},
+      "humaneval": {"acc": 0.9451, "ok": 155, "n": 164, "truncated": 0},
+      "ifeval": {"acc": 0.8059, "ok": 436, "n": 541, "truncated": 3, "inst_strict_acc": 0.8657, "prompt_loose_acc": 0.8503}
+    },
+    "satost112/Qwen4-35B-A3B-ja-clean (r2)": {
+      "measured_on": "2026-12-09",
+      "jmmlu": {"raw_acc": 0.7258, "ok": 5470, "n": 7536, "truncated": 1828, "no_letter": 191, "valid_acc": 0.7447},
+      "mmlu": {"raw_acc": 0.6963, "ok": 9778, "n": 14042, "truncated": 3105, "no_letter": 1132, "valid_acc": 0.7574},
+      "gsm8k": {"acc": 0.9659, "ok": 1274, "n": 1319, "truncated": 0},
+      "mgsm_ja": {"acc": 0.8680, "ok": 217, "n": 250, "truncated": 1},
+      "humaneval": {"acc": 0.9207, "ok": 151, "n": 164, "truncated": 0},
+      "ifeval": {"acc": 0.7967, "ok": 431, "n": 541, "truncated": 2, "inst_strict_acc": 0.8561, "prompt_loose_acc": 0.8336}
+    },
+    "qwen4-ja-clean-r4 (35B ablation, not adopted)": {
+      "measured_on": "2026-12-11",
+      "jmmlu": {"raw_acc": 0.7195, "ok": 5422, "n": 7536},
+      "mmlu": {"raw_acc": 0.6983, "ok": 9806, "n": 14042},
+      "gsm8k": {"acc": 0.9666, "ok": 1275, "n": 1319},
+      "mgsm_ja": {"acc": 0.8720, "ok": 218, "n": 250},
+      "humaneval": {"acc": 0.9268, "ok": 152, "n": 164},
+      "ifeval": {"acc": 0.8022, "ok": 434, "n": 541}
+    },
+    "Qwen4-28B-A3B-ja-clean-v1 (old initial 28B)": {
+      "measured_on": "2026-12-09",
+      "jmmlu": {"raw_acc": 0.6241, "ok": 4703, "n": 7536, "truncated": 2913, "no_letter": 249, "valid_acc": 0.6454},
+      "mmlu": {"raw_acc": 0.6823, "ok": 9581, "n": 14042, "truncated": 4082, "no_letter": 472, "valid_acc": 0.7060},
+      "gsm8k": {"acc": 0.9682, "ok": 1277, "n": 1319, "truncated": 1},
+      "mgsm_ja": {"acc": 0.8680, "ok": 217, "n": 250, "truncated": 0},
+      "humaneval": {"acc": 0.8963, "ok": 147, "n": 164, "truncated": 1},
+      "ifeval": {"acc": 0.7560, "ok": 409, "n": 541, "truncated": 24, "inst_strict_acc": 0.8285, "prompt_loose_acc": 0.8041}
+    },
+    "satost112/Qwen4-28B-A3B-ja-clean (v2, adopted)": {
+      "measured_on": "2026-12-09",
+      "jmmlu": {"raw_acc": 0.6740, "ok": 5079, "n": 7536, "truncated": 1781, "no_letter": 11, "valid_acc": 0.6750},
+      "mmlu": {"raw_acc": 0.7315, "ok": 10272, "n": 14042, "truncated": 2155, "no_letter": 195, "valid_acc": 0.7418},
+      "gsm8k": {"acc": 0.9621, "ok": 1269, "n": 1319, "truncated": 0},
+      "mgsm_ja": {"acc": 0.8520, "ok": 213, "n": 250, "truncated": 0},
+      "humaneval": {"acc": 0.9024, "ok": 148, "n": 164, "truncated": 0},
+      "ifeval": {"acc": 0.7985, "ok": 432, "n": 541, "truncated": 14, "inst_strict_acc": 0.8585, "prompt_loose_acc": 0.8373}
+    },
+    "Qwen4-28B-A3B-ja-clean-v3 (ablation, not adopted)": {
+      "measured_on": "2026-12-10",
+      "jmmlu": {"raw_acc": 0.6797, "ok": 5122, "n": 7536, "no_letter": 9, "valid_acc": 0.6805},
+      "mmlu": {"raw_acc": 0.7346, "ok": 10315, "n": 14042, "no_letter": 196, "valid_acc": 0.7450},
+      "gsm8k": {"acc": 0.9659},
+      "mgsm_ja": {"acc": 0.8560},
+      "humaneval": {"acc": 0.9024},
+      "ifeval": {"acc": 0.7893}
+    },
+    "Qwen4-28B-A3B-ja-clean-v4 (ja-heavy selection ablation, not adopted)": {
+      "measured_on": "2026-12-10",
+      "jmmlu": {"raw_acc": 0.6194, "ok": 4668, "n": 7536, "no_letter": 21, "valid_acc": 0.6212},
+      "mmlu": {"raw_acc": 0.7259, "ok": 10193, "n": 14042, "no_letter": 109, "valid_acc": 0.7316},
+      "gsm8k": {"acc": 0.9666},
+      "mgsm_ja": {"acc": 0.8480},
+      "humaneval": {"acc": 0.8659},
+      "ifeval": {"acc": 0.7985}
+    },
+    "Qwen4-28B-A3B-ja-clean-rco (no-distillation ablation, not adopted)": {
+      "measured_on": "2026-12-10",
+      "jmmlu": {"raw_acc": 0.5982, "ok": 4508, "n": 7536, "no_letter": 127, "valid_acc": 0.6084},
+      "mmlu": {"raw_acc": 0.6203, "ok": 8710, "n": 14042, "no_letter": 604, "valid_acc": 0.6482},
+      "gsm8k": {"acc": 0.9477},
+      "mgsm_ja": {"acc": 0.8800},
+      "humaneval": {"acc": 0.8963},
+      "ifeval": {"acc": 0.7782}
+    },
+    "Qwen4-28B-A3B-ja-clean-v5 (frozen-exit / no-QAT ablation, not adopted)": {
+      "measured_on": "2026-12-10",
+      "jmmlu": {"raw_acc": 0.6373, "ok": 4803, "n": 7536, "truncated": 4001},
+      "mmlu": {"raw_acc": 0.6896, "ok": 9684, "n": 14042, "truncated": 2052},
+      "gsm8k": {"acc": 0.9598, "ok": 1266, "n": 1319, "truncated": 0},
+      "mgsm_ja": {"acc": 0.8520, "ok": 213, "n": 250, "truncated": 0},
+      "humaneval": {"acc": 0.9085, "ok": 149, "n": 164, "truncated": 0},
+      "ifeval": {"acc": 0.7671, "ok": 415, "n": 541, "truncated": 26, "inst_strict_acc": 0.8405, "prompt_loose_acc": 0.8170}
+    }
+  },
+  "pfgen_bench_30trials": {
+    "runner_note": "single_attempt は元の run_pfgen.py（stop=['Q:'] の単発取得）。retry_on_empty は llama-server での先頭 'Q:' エコーによる空文字返却時のみ stop=['\\nQ:'] へ切り替えて最大4回再取得し 'A:' 以降を抽出する変更後の run_pfgen.py。",
+    "Qwen/Qwen4-35B-A3B (2026-12-06..07)": {"score": 0.7285, "engine": "vllm", "runner": "single_attempt"},
+    "Qwen/Qwen4-35B-A3B (2026-12-09 re-measured)": {"score": 0.7320, "std": 0.0181, "length": 126.8, "fluency_T": 0.2021, "truthfulness_T": 0.2185, "helpfulness": 0.5666, "engine": "vllm", "runner": "single_attempt"},
+    "satost112/Qwen4-35B-A3B-ja-clean (r2)": {"score": 0.7613, "std": 0.0176, "length": 118.5, "fluency_T": 0.2051, "truthfulness_T": 0.2268, "helpfulness": 0.6075, "engine": "vllm", "runner": "single_attempt"},
+    "satost112/Qwen4-35B-A3B-ja-clean-guarded (r3+guard)": {"score": 0.7584, "engine": "vllm", "runner": "single_attempt"},
+    "qwen4-ja-clean-r4 (35B ablation)": {"score": 0.7492, "std": 0.0202, "length": 117.6, "fluency_T": 0.2049, "truthfulness_T": 0.2272, "helpfulness": 0.5797, "engine": "vllm", "runner": "retry_on_empty"},
+    "satost112/Qwen4-35B-A3B-ja-clean-GGUF (IQ4_XS)": {"score": 0.7444, "std": 0.0180, "length": 121.0, "fluency_T": 0.2046, "truthfulness_T": 0.2264, "helpfulness": 0.5723, "engine": "llama.cpp", "runner": "retry_on_empty"},
+    "Qwen4-28B-A3B-ja-clean-v1": {"score": 0.7008, "std": 0.0201, "length": 120.2, "fluency_T": 0.1945, "truthfulness_T": 0.2240, "helpfulness": 0.5012, "engine": "vllm", "runner": "single_attempt"},
+    "satost112/Qwen4-28B-A3B-ja-clean (v2)": {"score": 0.7049, "std": 0.0212, "length": 118.4, "fluency_T": 0.1998, "truthfulness_T": 0.2231, "helpfulness": 0.4899, "engine": "vllm", "runner": "single_attempt"},
+    "satost112/Qwen4-28B-A3B-ja-clean (v2+guard)": {"score": 0.7029, "std": 0.0164, "length": 117.2, "fluency_T": 0.2005, "truthfulness_T": 0.2239, "helpfulness": 0.4827, "engine": "vllm", "runner": "single_attempt"},
+    "satost112/Qwen4-28B-A3B-ja-clean-GGUF (IQ4_XS)": {"score": 0.6997, "std": 0.0210, "length": 112.6, "fluency_T": 0.2008, "truthfulness_T": 0.2253, "helpfulness": 0.4785, "engine": "llama.cpp", "runner": "retry_on_empty"}
+  },
+  "gguf_vram_measured_on_h200_16k_ctx_q8_kv": {
+    "hardware_note": "すべて NVIDIA H200（143,771 MiB）上で llama-server (-ngl 99 --lazy-mode on -ot 'token_embd\\.weight=CPU' -c 16384 -ctk q8_0 -ctv q8_0 -np 1 -fa on) を起動し生成直後の nvidia-smi 値。民生用 16GB / 24GB 実機での直接計測ではない。",
+    "Qwen4-28B-A3B-ja-clean-IQ3_M.gguf": {"bytes": 24582918848, "vram_mib": 12925},
+    "Qwen4-28B-A3B-ja-clean-IQ4_XS.gguf": {"bytes": 27104768704, "vram_mib": 15269},
+    "Qwen4-28B-A3B-ja-clean-Q4_K_M.gguf": {"bytes": 28983055040, "vram_mib": 16993},
+    "Qwen4-35B-A3B-ja-clean-IQ3_M.gguf": {"bytes": 28195787392, "vram_mib": 16287},
+    "Qwen4-35B-A3B-ja-clean-IQ4_XS.gguf": {"bytes": 31511409280, "vram_mib": 19369},
+    "Qwen4-35B-A3B-ja-clean-Q4_K_M.gguf": {"bytes": 34010976896, "vram_mib": 21663}
+  }
+}
