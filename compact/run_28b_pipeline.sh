@@ -2,7 +2,7 @@
 # Qwen4-28B-A3B-ja-clean（各層 192 専門家・PLE 無改変保持）および GGUF 版（IQ3_M / IQ4_XS / Q4_K_M）の正本再現パイプライン。
 # 1. 7 分野均等正規化 REAP（saliency_domains.py の equal_K192）による 192 専門家切り出し＋全 40 層・MTP・出口層蒸留（run_28b_v2.sh）
 # 2. 正本ディレクトリ（~/models/Qwen4-28B-A3B-ja-clean）への配置と同梱推論時ガード併用での vLLM 評価
-# 3. 単一ファイル GGUF 変換・日本語 imatrix 較正・量子化（per_layer_token_embd=iq4_nl + 結合層/共有専門家保護）・16GB GPU 実メモリ計測・IQ4_XS 評価（run_28b_gguf.sh）
+# 3. 単一ファイル GGUF 変換・日本語 imatrix 較正・量子化（per_layer_token_embd=iq4_nl + 結合層/共有専門家保護）・16k 文脈での GPU メモリ計測・IQ4_XS 評価（run_28b_gguf.sh）
 set -euo pipefail
 cd ~/work/qj
 py=~/venv/bin/python

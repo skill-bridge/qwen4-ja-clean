@@ -24,7 +24,7 @@
    - 4bit `IQ4_XS`（`llama.cpp`・空回答再試行あり実行器）で `pfgen-bench` **0.7444**（vLLM 単発取得での元モデルは 12/9 再測定 **0.7320**・初回 **0.7285**）、簡体字混入 **0.7%（2/300）**・外国語課題保持 **27/27**。
 4. **[`satost112/Qwen4-28B-A3B-ja-clean`](https://huggingface.co/satost112/Qwen4-28B-A3B-ja-clean)**（28B 小型版・各層 192 専門家）
    - 7 分野均等正規化の REAP により各層の専門家を 256 → 192 個へ圧縮し（GPU 常駐本体 約276億・活性30億パラメータ、第1層の単語連想表 PLE は無改変保持）、全 40 層・出力結合層を 4bit 擬似量子化ノイズ付きで再整合した小型版（2026-12-09 学習の第2版）。
-   - 日本語300問の簡体字混入率: **0.0%（0/300）**（`presence_penalty=0` で **0.3%［1/300］**、思考あり `low` で **0.7%［2/300］**、外国語課題保持 **27/27**）
+   - 日本語300問の簡体字混入率: **0.0%（0/300）**（300問規模では 35B 版 5/300 と標本誤差の範囲で同水準。`presence_penalty=0` で **0.3%［1/300］**、思考あり `low` で **0.7%［2/300］**、外国語課題保持 **27/27**）
    - `pfgen-bench`（50問×30試行、vLLM 単発取得）: **0.7049**、`JMMLU` **67.40%**（記号抽出分 **67.50%**）、`MMLU` **73.15%**（記号抽出分 **74.18%**。素点が 35B 版 69.63% より高いのは 16 トークン上限での前置き切れ件数差による見かけで、記号抽出分では 35B 版 75.74% が上）、`GSM8K` **96.21%**、`MGSM-ja` **85.20%**、`HumanEval` **90.24%**、`IFEval` **79.85%（432/541、35B 版と 1 問差で同水準）**
 5. **[`satost112/Qwen4-28B-A3B-ja-clean-GGUF`](https://huggingface.co/satost112/Qwen4-28B-A3B-ja-clean-GGUF)**（16GB 単一 GPU 対応・日本語 `imatrix` 較正済み 28B 単一ファイル GGUF 版）
    - `IQ3_M`（22.89GiB・H200 上の 16k 文脈実測 GPU メモリ **12.62GiB［12,925MiB］**）、`IQ4_XS`（25.24GiB・同 **14.91GiB［15,269MiB］**、画面出力なしの専用 16GB 環境向け）、`Q4_K_M`（26.99GiB・同 **16.59GiB［16,993MiB］**）の 3 種を公開。
@@ -48,13 +48,16 @@
 ## ディレクトリ構成
 
 - `p3/`: 出口層（`lm_head`）＋後段6層（第34〜39層）注意射影の選択的蒸留学習（`train_exit.py`）、混入スパン抽出（`prep_events.py`）、純中国語漢字トークン対数オッズ算出（`build_zh_penalties.py`）、重み統合（`merge_export.py`）、評価サマリ（`evaluation/summary.md`）、開発用360問（`dev_prompts.jsonl`）
-- `compact/`: 28B 小型版（各層 192 専門家・PLE 無改変保持）の 7 分野均等正規化 REAP 選定（`saliency_domains.py`）、知識回復蒸留（`train_compact.py`・`merge_compact.py`）、日本語 `imatrix` 較正 GGUF 生成・16GB GPU 実メモリ計測（`run_28b_gguf.sh`）、6 種精度評価（`acc_build.py`・`acc_score.py`）、公開スクリプト（`publish_hf.py`）、および **[技術詳細レポート（`compact/technical-report.md`）](compact/technical-report.md)**
+- `compact/`: 28B 小型版（各層 192 専門家・PLE 無改変保持）の 7 分野均等正規化 REAP 選定（`saliency_domains.py`）、知識回復蒸留（`train_compact.py`・`merge_compact.py`）、日本語 `imatrix` 較正 GGUF 生成・NVIDIA H200 上での 16k 文脈 GPU メモリ計測（`run_28b_gguf.sh`）、6 種精度評価（`acc_build.py`・`acc_score.py`）、公開スクリプト（`publish_hf.py`）、および **[技術詳細レポート（`compact/technical-report.md`）](compact/technical-report.md)**
 - `guard/`: vLLM V2 GPU Model Runner 用ガード（`vllm_ja_guard.py`）、Hugging Face Transformers 用ガード（`hf_ja_guard.py`）、トークン文字種メタデータ生成（`build_guard_meta.py`・`guard_meta.json`）
 - `bench/`・`scorer/`・`runner/`: ベンチマーク構築スクリプト、文字種混入採点器（`charmix.py`）、vLLM 起動・評価実行スクリプト
 
 ## 改変範囲とライセンス
 
-- ライセンス: **Apache License 2.0**（[`LICENSE`](LICENSE) / [`NOTICE`](NOTICE)）
+- ライセンス: **Apache License 2.0**（[`LICENSE`](LICENSE) / 35B 用 [`NOTICE`](NOTICE) / 35B GGUF 用 [`compact/NOTICE.35b`](compact/NOTICE.35b) / 28B 用 [`compact/NOTICE.28b`](compact/NOTICE.28b) / 28B GGUF 用 [`compact/NOTICE.28b_gguf`](compact/NOTICE.28b_gguf)）
 - ベースモデル: [`Qwen/Qwen4-35B-A3B`](https://huggingface.co/Qwen/Qwen4-35B-A3B)（Alibaba Qwen チーム）
-- 改変したテンソル: `lm_head.weight` および第34〜39層の注意射影のみ（全40層の MoE 専門家層・`hyper_connection_mixer`・埋め込み層・視覚タワー・第0〜33層はすべて凍結）。
+- 改変したテンソル:
+  - 35B 版（`Qwen4-35B-A3B-ja-clean` / `-guarded`）: `lm_head.weight` および第34〜39層の注意射影のみ（全40層の MoE 専門家層・共有専門家・`hyper_connection_mixer`・PLE・埋め込み層・視覚タワー・第0〜33層はすべて凍結）。
+  - 28B 版（`Qwen4-28B-A3B-ja-clean`）: 全40層＋MTP 層のルーティング専門家を `256 → 192` 個へスライスし、全40層注意・共有専門家・ルーター・`hyper_connection_mixer`・`lm_head`・MTP を 4bit 擬似量子化ノイズ付きで蒸留（第1層の PLE・視覚タワーは保持）。
+  - GGUF 版（`-35B-A3B-ja-clean-GGUF` / `-28B-A3B-ja-clean-GGUF`）: 上記チェックポイントを日本語 100 チャンク `imatrix` と感度別テンソル型指定で単一ファイル量子化。
 - 開発元: [スキルブリッジ株式会社](https://skillbridge.co.jp/)（[Aile AI 開発チーム](https://skillbridge.co.jp/ai-kaihatsu-teigaku/)）

@@ -1,0 +1,22 @@
+NOTICE
+
+This product contains derivative weights and configuration files derived from:
+  Qwen/Qwen4-35B-A3B (revision 849378c8db0d4537b7c6731738147378729d8920)
+  Developed by Alibaba Cloud / Qwen Team
+  Licensed under the Apache License, Version 2.0 (https://huggingface.co/Qwen/Qwen4-35B-A3B)
+
+  and clean-Japanese derivative checkpoints:
+  satost112/Qwen4-35B-A3B-ja-clean and satost112/Qwen4-28B-A3B-ja-clean
+  Developed by SkillBridge Inc. (Apache License, Version 2.0)
+
+Modifications Copyright 2026 SkillBridge Inc. (スキルブリッジ株式会社, https://skillbridge.co.jp/)
+Licensed under the Apache License, Version 2.0.
+
+Summary of Structural & Parameter Modifications to Qwen/Qwen4-35B-A3B:
+1. Balanced 7-Domain REAP MoE Expert Compression (num_experts: 256 -> 192; 27.6B GPU backbone / A3B active):
+   - Across all 40 language-model layers (model.language_model.layers.0..39.mlp) and the 1-layer Multi-Token Prediction head (mtp.layers.0.mlp), experts were profiled across 7 domains (clean Japanese conversation, Japanese reasoning, foreign-language/translation anchors, Japanese encyclopedic articles, English encyclopedic articles, code, and mathematics) with equal per-domain normalization via Router-weighted Expert Activation Pruning (REAP) to retain the top 192 experts per layer while preserving cross-lingual STEM and Japanese factual experts.
+   - Layer-1 PLE N-gram lookup table (per_layer_token_embd) is retained intact so multi-token encyclopedic recall suffers zero lookup loss (streamed via mmap lazy loading in llama.cpp with 0 MiB GPU VRAM overhead).
+2. Full-Depth Knowledge Recovery & Hyper-Connection Exit Distillation (with 4-bit Quantization-Aware Noise):
+   - Against clean 35B teacher Top-128 distributions (satost112/Qwen4-35B-A3B-ja-clean) on clean Japanese conversation/reasoning/anchor sequences and 4-domain encyclopedic/STEM texts (Japanese Wikipedia, English Wikipedia, code, mathematics), all 40 routers (mlp.gate.weight), attention/shared-expert projections (layers 0..39, trained with group-32 4-bit straight-through fake-quantization noise at probability 0.5), Hyper-Connection stream mixer, exit projection (lm_head.weight with folded 9-script context gate), and the MTP head were adapted via low-rank distillation to realign the 4 Hyper-Connection residual streams and preserve Japanese language-mixing suppression.
+3. Sensitivity-Protected Single-File GGUF Quantization:
+   - Calibrated with a 100-chunk Japanese importance matrix (--process-output --nextn), storing per_layer_token_embd in non-linear 4-bit (iq4_nl, 0 MiB GPU VRAM via mmap --lazy-mode on) while protecting output_hc_*, ssm_beta_alpha, and ple_conv1d in f16, protecting hc_*, shared experts (ffn_*_shexp), nextn.eh_proj, and output.weight in q8_0, and storing token_embd.weight in q6_k.

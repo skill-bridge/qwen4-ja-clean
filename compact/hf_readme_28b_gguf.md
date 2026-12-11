@@ -20,7 +20,7 @@ tags:
 
 **`satost112/Qwen4-28B-A3B-ja-clean-GGUF`** は、[`Qwen/Qwen4-35B-A3B`](https://huggingface.co/Qwen/Qwen4-35B-A3B) の各層 MoE 専門家を 256 → 192 個へ圧縮し日本語への他言語混入（簡体字・ハングル・和文直後の英小文字連結）を抑えた **[`satost112/Qwen4-28B-A3B-ja-clean`](https://huggingface.co/satost112/Qwen4-28B-A3B-ja-clean)** を、日本語コーパスによる重要度行列（`imatrix`）で較正・量子化した `llama.cpp` 向け単一ファイル GGUF モデルです。
 
-第 1 層の単語連想表（`per_layer_token_embd`）を非線形 4bit（`iq4_nl`）で格納してファイルサイズを約 10GiB 軽量化し、推論時は `--lazy-mode on` のオンデマンド読み込みにより GPU メモリを消費させない構成にしています。NVIDIA H200 上での 16,384 トークン文脈（`q8_0` KV）実測 GPU メモリは **`IQ3_M` が 12.62 GiB（12,925 MiB）**、**`IQ4_XS` が 14.91 GiB（15,269 MiB）** で、16GB クラスの単一 GPU（画面表示併用機では `IQ3_M`、画面表示のない専用機では `IQ4_XS`）に全 41 層常駐で収まる設計です。
+第 1 層の単語連想表（`per_layer_token_embd`）を非線形 4bit（`iq4_nl`）で格納してファイルサイズを約 10GiB 軽量化し、推論時は `--lazy-mode on` のオンデマンド読み込みにより GPU メモリを消費させない構成にしています。データセンター GPU の NVIDIA H200 上での 16,384 トークン文脈（`q8_0` KV）実測 GPU メモリは **`IQ3_M` が 12.62 GiB（12,925 MiB）**、**`IQ4_XS` が 14.91 GiB（15,269 MiB）** です。16GB クラスの単一 GPU では、画面表示を併用する端末には余白約 3.4GiB の `IQ3_M` が適しており、`IQ4_XS`（余白約 1.1GiB）は画面出力のない専用機でぎりぎり収まる水準です。
 
 - **元の BF16 モデル**: **[`satost112/Qwen4-28B-A3B-ja-clean`](https://huggingface.co/satost112/Qwen4-28B-A3B-ja-clean)**
 - **24GB GPU 向け 35B フル知識 GGUF 版**: **[`satost112/Qwen4-35B-A3B-ja-clean-GGUF`](https://huggingface.co/satost112/Qwen4-35B-A3B-ja-clean-GGUF)**（`IQ4_XS` H200 実測 **18.92 GiB**・`pfgen-bench` **0.7444**）
@@ -35,7 +35,7 @@ tags:
 | ファイル名 | 量子化形式 | ファイル容量 | H200 実測 GPU メモリ（16k 文脈） | 推奨環境と用途 |
 |---|---|---:|---:|---|
 | **`Qwen4-28B-A3B-ja-clean-IQ3_M.gguf`** | 3bit 重要度較正 | **22.89 GiB**（24.58 GB） | **12,925 MiB（12.62 GiB）** | **16GB GPU（画面表示併用 PC を含む）で余白（約 3.4 GiB）を持って全層高速実行したい場合** |
-| **`Qwen4-28B-A3B-ja-clean-IQ4_XS.gguf`** | 4bit 重要度較正 | **25.24 GiB**（27.10 GB） | **15,269 MiB（14.91 GiB）** | **画面出力のない専用（ヘッドレス）16GB GPU 環境、または 20GB〜24GB GPU での標準 4bit 版** |
+| **`Qwen4-28B-A3B-ja-clean-IQ4_XS.gguf`** | 4bit 重要度較正 | **25.24 GiB**（27.10 GB） | **15,269 MiB（14.91 GiB）** | **画面出力のない専用（ヘッドレス）16GB GPU でぎりぎり収まる水準、または 20GB〜24GB GPU での標準 4bit 版** |
 | **`Qwen4-28B-A3B-ja-clean-Q4_K_M.gguf`** | 4bit K-quant | **26.99 GiB**（28.98 GB） | **16,993 MiB（16.59 GiB）** | **20GB〜24GB 以上の GPU・Apple Silicon 統合メモリ環境向け** |
 | `Qwen4-28B-A3B-ja-clean-imatrix.gguf` | 較正データ | 0.28 GiB（0.30 GB） | — | 別形式を独自に量子化したい場合の日本語較正ファイル |
 

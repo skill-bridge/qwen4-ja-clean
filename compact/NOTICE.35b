@@ -9,8 +9,11 @@ Modifications Copyright 2026 SkillBridge Inc. (スキルブリッジ株式会社
 Licensed under the Apache License, Version 2.0.
 
 Summary of Modifications to Qwen/Qwen4-35B-A3B:
-1. Selective Exit, Hyper-Connection Mixer, and MTP Self-Distillation for Japanese Language-Mixing Suppression:
-   - All 256 routed MoE experts across all 40 language-model layers and the 1-layer Multi-Token Prediction (MTP) head, all router gates, Layer-1 PLE N-gram table (per_layer_token_embd), token embeddings, visual encoder, and layers 0..33 are retained verbatim from Qwen/Qwen4-35B-A3B.
-   - Upper exit layers (layers 34..39 attention/GatedDeltaNet and shared-expert projections), the 4-stream Hyper-Connection exit mixer, exit vocabulary projection (lm_head.weight with folded 9-script context gate), and the 1-layer MTP speculative head were refined against clean Japanese conversation, reasoning, foreign-language retention anchors, and multi-domain encyclopedic/STEM distributions.
-2. Sensitivity-Protected Single-File GGUF Quantization (for GGUF repository):
-   - Calibrated with a 100-chunk Japanese importance matrix (--process-output --nextn), storing per_layer_token_embd in non-linear 4-bit (iq4_nl, 0 MiB GPU VRAM via mmap --lazy-mode on) while protecting output_hc_*, ssm_beta_alpha, and ple_conv1d in f16 and hc_*, shared experts, nextn.eh_proj, and output.weight in q8_0.
+1. Selective Exit Distillation for Japanese Language-Mixing Suppression (source checkpoint: satost112/Qwen4-35B-A3B-ja-clean):
+   - All 256 routed MoE experts and shared experts across all 40 language-model layers, the 1-layer Multi-Token Prediction (MTP) head, all router gates, the 4-stream Hyper-Connection exit mixer (hyper_connection_mixer), Layer-1 PLE N-gram table (per_layer_token_embd), token embeddings, visual encoder, and layers 0..33 are retained verbatim from Qwen/Qwen4-35B-A3B (revision 849378c8db0d4537b7c6731738147378729d8920).
+   - Modified BF16 tensors prior to quantization (shards 00031..00033 only):
+     - lm_head.weight (Rank-128 LoRA delta + 9-class linear script context gate folded directly into lm_head.weight)
+     - model.language_model.layers.{35,39}.self_attn.{q_proj,k_proj,v_proj,o_proj}.weight
+     - model.language_model.layers.{34,36,37,38}.linear_attn.{in_proj_z,out_proj}.weight
+2. Sensitivity-Protected Single-File GGUF Quantization:
+   - Calibrated with a 100-chunk Japanese importance matrix (--process-output --nextn), storing per_layer_token_embd in non-linear 4-bit (iq4_nl, 0 MiB GPU VRAM via mmap --lazy-mode on) while protecting output_hc_*, ssm_beta_alpha, and ple_conv1d in f16, protecting hc_*, shared experts (ffn_*_shexp), nextn.eh_proj, and output.weight in q8_0, and storing token_embd.weight in q6_k.

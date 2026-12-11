@@ -23,9 +23,9 @@ tags:
 |---|---|---|---|
 | **本リポジトリ（`Qwen4-35B-A3B-ja-clean`）** | BF16（33 シャード） | データセンター GPU（H100 / H200 等） | 推論エンジン無改造で最高日本語スコア（`pfgen-bench` **0.7613**・簡体字混入 **1.7%**） |
 | **[`Qwen4-35B-A3B-ja-clean-guarded`](https://huggingface.co/satost112/Qwen4-35B-A3B-ja-clean-guarded)** | BF16 ＋ 推論時ガード | データセンター GPU | 推論時ガード併用で `pfgen-bench` **0.7584**・簡体字混入 **0.7%**・英小文字連結 **0.0%** |
-| **[`Qwen4-35B-A3B-ja-clean-GGUF`](https://huggingface.co/satost112/Qwen4-35B-A3B-ja-clean-GGUF)** | 単一ファイル `GGUF` | **24GB GPU 1 枚**（H200 実測: `IQ3_M` **15.91GiB** / `IQ4_XS` **18.92GiB** / `Q4_K_M` **21.16GiB**） | 35B フル知識（256 専門家）のまま 24GB GPU / 32GB+ Mac で動作（`IQ4_XS` で `pfgen-bench` **0.7444**・簡体字混入 **0.7%**） |
-| **[`Qwen4-28B-A3B-ja-clean`](https://huggingface.co/satost112/Qwen4-28B-A3B-ja-clean)** | BF16（192 専門家） | 省メモリ vLLM 環境 | 7 分野均等選定による 25% 軽量版（簡体字混入 **0.0%**・`IFEval` **79.85%［35B と同水準］**） |
-| **[`Qwen4-28B-A3B-ja-clean-GGUF`](https://huggingface.co/satost112/Qwen4-28B-A3B-ja-clean-GGUF)** | 単一ファイル `GGUF` | **16GB GPU 1 枚**（H200 実測: `IQ3_M` **12.62GiB** / 専用機向け `IQ4_XS` **14.91GiB**） | 16GB GPU 環境で全 41 層常駐で高速動作（`IQ4_XS` で簡体字混入 **0.0%**） |
+| **[`Qwen4-35B-A3B-ja-clean-GGUF`](https://huggingface.co/satost112/Qwen4-35B-A3B-ja-clean-GGUF)** | 単一ファイル `GGUF` | **24GB GPU 1 枚**（H200 実測: `IQ3_M` **15.91GiB** / `IQ4_XS` **18.92GiB** / `Q4_K_M` **21.16GiB**） | 35B フル知識（256 専門家）のまま 24GB GPU / 32GB+ Mac で動作（`IQ4_XS` は `llama.cpp` 空回答再試行ありで `pfgen-bench` **0.7444**・簡体字混入 **2/300［0.7%］**） |
+| **[`Qwen4-28B-A3B-ja-clean`](https://huggingface.co/satost112/Qwen4-28B-A3B-ja-clean)** | BF16（192 専門家） | 省メモリ vLLM 環境 | 7 分野均等選定による 25% 軽量版（簡体字混入 **0/300［35B と同水準］**・`IFEval` **79.85%［432/541、35B と 1 問差］**） |
+| **[`Qwen4-28B-A3B-ja-clean-GGUF`](https://huggingface.co/satost112/Qwen4-28B-A3B-ja-clean-GGUF)** | 単一ファイル `GGUF` | **16GB GPU 1 枚**（H200 実測: `IQ3_M` **12.62GiB** / 専用機ぎりぎりの `IQ4_XS` **14.91GiB**） | 16GB GPU クラスで全 41 層常駐動作（`IQ4_XS` で簡体字混入 **0/300**） |
 
 - **学習・量子化・評価コード・技術詳細レポート**: **[`skill-bridge/qwen4-ja-clean`（GitHub）](https://github.com/skill-bridge/qwen4-ja-clean)**（[`compact/technical-report.md`](https://github.com/skill-bridge/qwen4-ja-clean/blob/main/compact/technical-report.md)）
 
@@ -43,9 +43,9 @@ tags:
 
 ---
 
-## 同一条件での評価結果（2026年12月6日〜11日測定）
+## 評価結果（2026年12月6日〜11日測定）
 
-すべてのモデルは NVIDIA H200（1基）、同一プロンプト・同一サンプリング設定・同一採点スクリプトで測定しています。
+すべてのモデルは NVIDIA H200（1基）・同一プロンプト・同一サンプリング設定で測定しています。BF16 各モデルは同一 vLLM 環境・単発取得スクリプトで測定し、`GGUF IQ4_XS` のみ `llama-server`（`pfgen-bench` は空回答時最大 4 回再試行あり）で測定しています。
 
 ### 1. 日本語生成能力（`pfgen-bench`）と言語混入測定
 
@@ -61,10 +61,10 @@ tags:
 | [`satost112/Qwen4-35B-A3B-ja-clean-guarded`](https://huggingface.co/satost112/Qwen4-35B-A3B-ja-clean-guarded)（第3版＋推論時ガード） | 0.7584 | 2/300（0.7%） | 1/300（0.3%） | 3/300（1.0%） | 0/300（0.0%） | 5/300（1.7%） | 27/27 |
 | **[`satost112/Qwen4-35B-A3B-ja-clean-GGUF`](https://huggingface.co/satost112/Qwen4-35B-A3B-ja-clean-GGUF)（`IQ4_XS`・4bit・H200 実測 18.9GiB VRAM）** | **0.7444**（※1） | **2/300（0.7%）** | **2/300（0.7%）** | — | **4/300（1.3%）** | **5/300（1.7%）** | **27/27** |
 | 既存の公開派生5モデルの測定範囲 | 0.6380〜0.7471 | 4/300〜63/300（1.3%〜21.0%） | 3/300〜27/300（1.0%〜9.0%） | 6/300〜52/300（2.0%〜17.3%） | 1/300〜69/300（0.3%〜23.0%） | 4/300〜64/300（1.3%〜21.3%） | — |
-| 元のモデル [`Qwen/Qwen4-35B-A3B`](https://huggingface.co/Qwen/Qwen4-35B-A3B) | 0.7285（※2） | 138/300（46.0%） | 113/300（37.7%） | 175/300（58.3%） | 66/300（22.0%） | 141/300（47.0%） | 27/27 |
+| 元のモデル [`Qwen/Qwen4-35B-A3B`](https://huggingface.co/Qwen/Qwen4-35B-A3B) | 0.7320（初回 0.7285）（※2） | 138/300（46.0%） | 113/300（37.7%） | 175/300（58.3%） | 66/300（22.0%） | 141/300（47.0%） | 27/27 |
 
 - ※1: `GGUF IQ4_XS`（`llama-server`）の `pfgen-bench` のみ、先頭 0 文字目の `Q:` 反復で空文字列となった際に `stop=["\nQ:"]` で最大 4 回再取得する実行器で測定しています（他の BF16 各行はすべて vLLM 上での単発取得）。
-- ※2: 元の `Qwen/Qwen4-35B-A3B` の `pfgen-bench` は 2026-12-06〜07 の測定値が `0.7285`、2026-12-09 の再測定値が `0.7320` です。
+- ※2: 元の `Qwen/Qwen4-35B-A3B` の `pfgen-bench` は 2026-12-09 の同一環境再測定値が `0.7320`、2026-12-06〜07 の初回測定値が `0.7285` です。
 
 ### 2. 知識・算数・コード生成・指示追従の 6 試験（思考なし・温度 0・計 23,852 問）
 

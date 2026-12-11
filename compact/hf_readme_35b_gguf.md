@@ -22,7 +22,7 @@ tags:
 
 第 1 層の約 41GB 単語連想表（`per_layer_token_embd`）を非線形 4bit（`iq4_nl`）で格納してファイル容量を約 10GiB 軽量化し、推論時は `--lazy-mode on` のオンデマンド読み込み（mmap）により GPU メモリを一切消費させない構成にしています。これにより NVIDIA H200 上での 16,384 トークン文脈実測 GPU メモリは **`IQ3_M` が 15.91 GiB（16,287 MiB）**・**`IQ4_XS` が 18.92 GiB（19,369 MiB）**・**`Q4_K_M` が 21.16 GiB（21,663 MiB）** となり、**3 種すべてが 24GB 単一 GPU クラスや 32GB 以上の統合メモリ環境に全 41 層常駐で収まります**。
 
-- **16GB GPU 環境で動かしたい場合**: 本リポジトリの `IQ3_M` は H200 実測で `16,287 MiB` と 16GB（`16,384 MiB`）に対する余白が 100 MiB 未満のため 16GB 実機では 16k 文脈が収まらない見込みが高く、専門家を 192 個へ絞った小型版 **[`satost112/Qwen4-28B-A3B-ja-clean-GGUF`](https://huggingface.co/satost112/Qwen4-28B-A3B-ja-clean-GGUF)**（H200 実測: `IQ3_M` **12.62 GiB** / 専用機向け `IQ4_XS` **14.91 GiB**）をご利用ください。
+- **16GB GPU 環境で動かしたい場合**: 本リポジトリの `IQ3_M` は H200 実測で `16,287 MiB` と 16GB（`16,384 MiB`）に対する余白が 100 MiB 未満のため、16GB 実機では 16k 文脈が収まらない見込みが高いです。16GB クラスでは専門家を 192 個へ絞った小型版 **[`satost112/Qwen4-28B-A3B-ja-clean-GGUF`](https://huggingface.co/satost112/Qwen4-28B-A3B-ja-clean-GGUF)**（H200 実測: 画面併用機向け `IQ3_M` **12.62 GiB** / 画面出力なしの専用機でぎりぎり収まる `IQ4_XS` **14.91 GiB**）をご利用ください。
 - **元の 35B BF16 モデル**: **[`satost112/Qwen4-35B-A3B-ja-clean`](https://huggingface.co/satost112/Qwen4-35B-A3B-ja-clean)**
 - **学習・量子化・評価コード・技術詳細レポート**: **[`skill-bridge/qwen4-ja-clean`（GitHub）](https://github.com/skill-bridge/qwen4-ja-clean)**（[`compact/technical-report.md`](https://github.com/skill-bridge/qwen4-ja-clean/blob/main/compact/technical-report.md)）
 - **開発・公開**: [スキルブリッジ株式会社](https://skillbridge.co.jp/)（**Apache-2.0 ライセンス**、`LICENSE`・`NOTICE` 同梱）
@@ -79,7 +79,7 @@ llama-server \
   --chat-template-kwargs '{"enable_thinking":false,"reasoning_effort":"off"}'
 ```
 
-※ 16GB GPU（画面表示を併用する Windows / Linux PC 等）で動かす場合は、192 専門家小型版の **[`satost112/Qwen4-28B-A3B-ja-clean-GGUF`](https://huggingface.co/satost112/Qwen4-28B-A3B-ja-clean-GGUF)**（`IQ3_M` 実測 12.62 GiB / `IQ4_XS` 14.91 GiB）を使用してください。思考モードを使う場合は `--reasoning off` と `--chat-template-kwargs` を外してください。
+※ 16GB GPU で動かす場合は、192 専門家小型版の **[`satost112/Qwen4-28B-A3B-ja-clean-GGUF`](https://huggingface.co/satost112/Qwen4-28B-A3B-ja-clean-GGUF)**（画面表示を併用する Windows / Linux PC では `IQ3_M`［H200 実測 12.62 GiB］、画面出力のない専用機ではぎりぎり収まる `IQ4_XS`［同 14.91 GiB］）を使用してください。思考モードを使う場合は `--reasoning off` と `--chat-template-kwargs` を外してください。
 
 ## ライセンス・開発元
 
