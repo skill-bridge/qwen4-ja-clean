@@ -23,7 +23,8 @@ tags:
 第 1 層の単語連想表（`per_layer_token_embd`）を非線形 4bit（`iq4_nl`）で格納してファイルサイズを約 10GiB 軽量化し、推論時は `--lazy-mode on` のオンデマンド読み込みにより GPU メモリを消費させない構成にしています。これにより **`IQ3_M`（実測 12.62 GiB）** と **`IQ4_XS`（実測 14.91 GiB）** の両方が、**16GB の単一 GPU に全 41 層常駐・16,384 トークン文脈（`q8_0` KV）で収まります**。
 
 - **元の BF16 モデル**: **[`satost112/Qwen4-28B-A3B-ja-clean`](https://huggingface.co/satost112/Qwen4-28B-A3B-ja-clean)**
-- **35B フルサイズ版**: **[`satost112/Qwen4-35B-A3B-ja-clean`](https://huggingface.co/satost112/Qwen4-35B-A3B-ja-clean)**
+- **24GB GPU 向け 35B フル知識 GGUF 版**: **[`satost112/Qwen4-35B-A3B-ja-clean-GGUF`](https://huggingface.co/satost112/Qwen4-35B-A3B-ja-clean-GGUF)**（`IQ4_XS` 実測 **18.92 GiB**・`pfgen-bench` **0.7444**）
+- **35B フルサイズ BF16 版**: **[`satost112/Qwen4-35B-A3B-ja-clean`](https://huggingface.co/satost112/Qwen4-35B-A3B-ja-clean)**
 - **学習・量子化・評価コード**: **[`skill-bridge/qwen4-ja-clean`（GitHub）](https://github.com/skill-bridge/qwen4-ja-clean)** の `compact/`
 - **開発・公開**: [スキルブリッジ株式会社](https://skillbridge.co.jp/)（**Apache-2.0 ライセンス**、`LICENSE`・`NOTICE` 同梱）
 

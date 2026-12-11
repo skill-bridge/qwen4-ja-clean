@@ -9,11 +9,13 @@ QJ=~/work/qj
 # （ファイル名は公開名の Qwen4-28B-A3B-ja-clean-* のまま）
 SRC_MODEL=${SRC_MODEL:-$HOME/models/Qwen4-28B-A3B-ja-clean}
 GGUF_DIR=${GGUF_DIR:-$HOME/models/Qwen4-28B-A3B-ja-clean-GGUF}
-BF16_GGUF=${BF16_GGUF:-$HOME/work/Qwen4-28B-A3B-ja-clean-BF16.gguf}
-IMAT_FILE=$GGUF_DIR/Qwen4-28B-A3B-ja-clean-imatrix.gguf
-IQ3_GGUF=$GGUF_DIR/Qwen4-28B-A3B-ja-clean-IQ3_M.gguf
-IQ4_GGUF=$GGUF_DIR/Qwen4-28B-A3B-ja-clean-IQ4_XS.gguf
-Q4KM_GGUF=$GGUF_DIR/Qwen4-28B-A3B-ja-clean-Q4_K_M.gguf
+FILE_PREFIX=${FILE_PREFIX:-${LBL_PREFIX:-Qwen4-28B-A3B-ja-clean}}
+NOTICE_FILE=${NOTICE_FILE:-$QJ/compact/NOTICE.28b}
+BF16_GGUF=${BF16_GGUF:-$HOME/work/${FILE_PREFIX}-BF16.gguf}
+IMAT_FILE=$GGUF_DIR/${FILE_PREFIX}-imatrix.gguf
+IQ3_GGUF=$GGUF_DIR/${FILE_PREFIX}-IQ3_M.gguf
+IQ4_GGUF=$GGUF_DIR/${FILE_PREFIX}-IQ4_XS.gguf
+Q4KM_GGUF=$GGUF_DIR/${FILE_PREFIX}-Q4_K_M.gguf
 cd "$QJ"
 
 docker rm -f vllm >/dev/null 2>&1 || true
@@ -21,7 +23,7 @@ docker rm -f vllm >/dev/null 2>&1 || true
 echo "[$(date -Is)] === 6. BUILD SINGLE-FILE GGUF + JAPANESE IMATRIX + QUANTIZE (IQ3_M / IQ4_XS / Q4_K_M) ==="
 mkdir -p "$GGUF_DIR"
 cp "$SRC_MODEL/LICENSE" "$GGUF_DIR/LICENSE"
-cp "$QJ/compact/NOTICE.28b" "$GGUF_DIR/NOTICE"
+cp "$NOTICE_FILE" "$GGUF_DIR/NOTICE"
 
 # 3 種の量子化済み GGUF がすべて揃っていなければ BF16 GGUF と imatrix を用意する
 if [ ! -s "$IQ3_GGUF" ] || [ ! -s "$IQ4_GGUF" ] || [ ! -s "$Q4KM_GGUF" ]; then

@@ -121,6 +121,7 @@ def main():
     ap.add_argument("--expert-lora-layers", default="", help="カンマ区切りの層番号。空なら全層")
     ap.add_argument("--head-rank", type=int, default=128)
     ap.add_argument("--train-routers", action="store_true", default=True)
+    ap.add_argument("--no-train-routers", action="store_false", dest="train_routers")
     ap.add_argument("--router-start-layer", type=int, default=0)
     ap.add_argument("--train-mixer", action="store_true", default=True)
     ap.add_argument("--no-train-mixer", action="store_false", dest="train_mixer")
@@ -313,22 +314,23 @@ def main():
         mtp.hyper_connection_mixer.forward = (
             lambda x, _f=mtp.hyper_connection_mixer.forward: _f(x.float()).to(torch.bfloat16)
         )
-        mtp_gw = mtp.layers[0].mlp.gate.weight
-        mtp_gw.data = mtp_gw.data.float()
-        mtp_gw.requires_grad_(True)
-        mtp_params.append(mtp_gw)
-        mtp_gm = mtp.layers[0].mlp.gate
+        if a.train_routers:
+            mtp_gw = mtp.layers[0].mlp.gate.weight
+            mtp_gw.data = mtp_gw.data.float()
+            mtp_gw.requires_grad_(True)
+            mtp_params.append(mtp_gw)
+            mtp_gm = mtp.layers[0].mlp.gate
 
-        def mtp_gate_fwd(hidden_states):
-            hs = hidden_states.reshape(-1, mtp_gm.hidden_dim)
-            rl = F.linear(hs.float(), mtp_gm.weight)
-            rp = F.softmax(rl, dtype=torch.float, dim=-1)
-            tv, ti = torch.topk(rp, mtp_gm.top_k, dim=-1)
-            if mtp_gm.norm_topk_prob:
-                tv = tv / tv.sum(dim=-1, keepdim=True).clamp_min(1e-12)
-            return rl, tv.to(hidden_states.dtype), ti
+            def mtp_gate_fwd(hidden_states):
+                hs = hidden_states.reshape(-1, mtp_gm.hidden_dim)
+                rl = F.linear(hs.float(), mtp_gm.weight)
+                rp = F.softmax(rl, dtype=torch.float, dim=-1)
+                tv, ti = torch.topk(rp, mtp_gm.top_k, dim=-1)
+                if mtp_gm.norm_topk_prob:
+                    tv = tv / tv.sum(dim=-1, keepdim=True).clamp_min(1e-12)
+                return rl, tv.to(hidden_states.dtype), ti
 
-        mtp_gm.forward = mtp_gate_fwd
+            mtp_gm.forward = mtp_gate_fwd
         mtp_params.extend([p for lo in mtp_loras.values() for p in (lo.A, lo.B)])
 
     lora_params = [p for lo in loras.values() for p in (lo.A, lo.B)]
@@ -578,12 +580,12 @@ def main():
             update_lr(step)
 
         set_qat(False)
-        save_adapter(out, loras, router_lids, router_params, None if a.freeze_head else hA, None if a.freeze_head else hB, gate_raw, g_idx, mixer if a.train_mixer else None, mtp, mtp_loras, ep=ep, elora=elora)
+        save_adapter(out, loras, router_lids, router_params, None if a.freeze_head else hA, None if a.freeze_head else hB, gate_raw, g_idx, mixer if a.train_mixer else None, mtp, mtp_loras, ep=ep, elora=elora, train_routers=a.train_routers)
 
     print("Training completed!", flush=True)
 
 
-def save_adapter(out: Path, loras, router_lids, router_params, hA, hB, gate_raw, g_idx, mixer, mtp, mtp_loras, ep=None, elora=None):
+def save_adapter(out: Path, loras, router_lids, router_params, hA, hB, gate_raw, g_idx, mixer, mtp, mtp_loras, ep=None, elora=None, train_routers=True):
     sd = {}
     for li, P in (elora or {}).items():
         stem = f"model.language_model.layers.{li}.mlp.experts"
@@ -614,7 +616,8 @@ def save_adapter(out: Path, loras, router_lids, router_params, hA, hB, gate_raw,
         for sub_name in ["pre_fc_norm_embedding", "pre_fc_norm_hidden", "fc_embedding", "fc_hidden", "hyper_connection_mixer"]:
             for k, v in getattr(mtp, sub_name).state_dict().items():
                 sd[f"replace::mtp.{sub_name}.{k}"] = v.detach().to(torch.bfloat16).cpu()
-        sd["replace::mtp.layers.0.mlp.gate.weight"] = mtp.layers[0].mlp.gate.weight.detach().to(torch.bfloat16).cpu()
+        if train_routers:
+            sd["replace::mtp.layers.0.mlp.gate.weight"] = mtp.layers[0].mlp.gate.weight.detach().to(torch.bfloat16).cpu()
 
     torch.save(sd, out / "adapter_compact.pt")
     if ep is not None:
