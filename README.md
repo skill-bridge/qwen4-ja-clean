@@ -45,7 +45,7 @@
 ## ディレクトリ構成
 
 - `p3/`: 出口層（`lm_head`）＋後段6層（第34〜39層）注意射影の選択的蒸留学習（`train_exit.py`）、混入スパン抽出（`prep_events.py`）、純中国語漢字トークン対数オッズ算出（`build_zh_penalties.py`）、重み統合（`merge_export.py`）、評価サマリ（`evaluation/summary.md`）、開発用360問（`dev_prompts.jsonl`）
-- `compact/`: 28B 小型版（各層 192 専門家・PLE 無改変保持）の 7 分野均等正規化 REAP 選定（`saliency_domains.py`）、知識回復蒸留（`train_compact.py`・`merge_compact.py`）、日本語 `imatrix` 較正 GGUF 生成・16GB GPU 実メモリ計測（`run_28b_gguf.sh`）、6 種精度評価（`acc_build.py`・`acc_score.py`）および公開スクリプト（`publish_hf.py`）
+- `compact/`: 28B 小型版（各層 192 専門家・PLE 無改変保持）の 7 分野均等正規化 REAP 選定（`saliency_domains.py`）、知識回復蒸留（`train_compact.py`・`merge_compact.py`）、日本語 `imatrix` 較正 GGUF 生成・16GB GPU 実メモリ計測（`run_28b_gguf.sh`）、6 種精度評価（`acc_build.py`・`acc_score.py`）、公開スクリプト（`publish_hf.py`）、および **[技術詳細レポート（`compact/technical-report.md`）](compact/technical-report.md)**
 - `guard/`: vLLM V2 GPU Model Runner 用ガード（`vllm_ja_guard.py`）、Hugging Face Transformers 用ガード（`hf_ja_guard.py`）、トークン文字種メタデータ生成（`build_guard_meta.py`・`guard_meta.json`）
 - `bench/`・`scorer/`・`runner/`: ベンチマーク構築スクリプト、文字種混入採点器（`charmix.py`）、vLLM 起動・評価実行スクリプト
 
